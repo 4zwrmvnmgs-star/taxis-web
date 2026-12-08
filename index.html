@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAXis VIP | Daňový hlídač a praktická komunita pro OSVČ a s.r.o.</title>
+  <meta name="description" content="Praktická členská komunita na Discordu pro OSVČ a s.r.o. Automatický hlídač termínů, přehledné PDF taháky a šablony za 199 Kč/měsíc." />
+  <style>
+    :root {
+      --navy: #0F294A;
+      --navy-light: #163863;
+      --blue: #1D4ED8;
+      --blue-hover: #1E40AF;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --accent-soft: #EFF6FF;
+      --success: #059669;
+      --warning-bg: #FEFCE8;
+      --warning-border: #FDE047;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    header.topbar {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-cta {
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: #F1F5F9;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 64px 0 72px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #E2E8F0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #CBD5E1;
+      max-width: 650px;
+      margin: 0 auto 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(29, 78, 216, 0.35);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-subnote {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #94A3B8;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+    }
+
+    /* Features Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: var(--accent-soft);
+      color: var(--blue);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Fit comparison */
+    .fit-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .fit-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--navy);
+    }
+
+    .fit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fit-list li {
+      padding-left: 26px;
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .fit-list.yes li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .fit-list.no li::before {
+      content: "✕";
+      position: absolute;
+      left: 0;
+      color: #DC2626;
+      font-weight: 800;
+    }
+
+    /* Pricing */
+    .pricing-wrapper {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 41, 74, 0.08);
+    }
+
+    .pricing-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .pricing-header h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .price-tag {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .price-tag span {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #CBD5E1;
+    }
+
+    .price-vat {
+      font-size: 0.82rem;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    .pricing-body {
+      padding: 28px;
+    }
+
+    .pricing-list {
+      list-style: none;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pricing-list li {
+      padding-left: 26px;
+      position: relative;
+      font-size: 0.96rem;
+    }
+
+    .pricing-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .pricing-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 15px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .pricing-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    .disclaimer-box {
+      margin-top: 28px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.88rem;
+      color: #713F12;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 44px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #93C5FD;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .footer-links button:hover {
+      color: #fff;
+    }
+
+    /* Modals for VOP & GDPR */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 760px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin: 30px auto;
+      position: relative;
+      color: var(--text);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: #F1F5F9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    .modal-card h2 {
+      color: var(--navy);
+      margin-bottom: 16px;
+      padding-right: 36px;
+      font-size: 1.4rem;
+    }
+
+    .modal-card h3 {
+      color: var(--navy);
+      margin-top: 18px;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .modal-card p, .modal-card li {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .modal-card ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Horní lišta -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        TAXis <span class="brand-badge">VIP Komunita</span>
+      </a>
+      <a href="#cenik" class="nav-cta">Vstoupit za 199 Kč</a>
+    </div>
+  </header>
+
+  <!-- Hlavní sekce (Hero) -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-pill">Praktický informační servis pro OSVČ a s.r.o.</div>
+      <h1>Přestaň ztrácet čas googlením daní a hlídáním termínů</h1>
+      <p>
+        Uzavřená členská komunita na Discordu pro začínající i pokročilé podnikatele. Získej automatického Daňového hlídače, jednostránkové PDF taháky, kalkulačky a přehledný systém.
+      </p>
+      <a href="#cenik" class="btn-primary">Vstoupit do VIP sekce za 199 Kč / měsíc</a>
+      <div class="hero-subnote">Okamžité přidělení role na Discordu po zaplacení • Zrušíš kdykoliv jedním kliknutím</div>
+    </div>
+  </section>
+
+  <!-- Co uvnitř získáš -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Co přesně jako VIP člen získáš</h2>
+      <p class="section-subtitle">Žádné stostránkové citace zákonů. Praktické nástroje a přehledy, které ti ušetří čas a pomohou udržet v podnikání pořádek.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Automatický Daňový hlídač</h3>
+          <p>Každé pondělí dostaneš na Discordu přehled nadcházejících termínů a povinností (zálohy, přehledy, přiznání, kontrolní data), takže na nic důležitého nezapomeneš.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Knihovna jednostránkových PDF taháků</h3>
+          <p>Srozumitelné návody na konkrétní situace: legální daňové optimalizace, pravidla pro účtenky, zlomové body pro změnu režimu, slevy na dani i odpočty od základu daně.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Praktické šablony a kalkulačky</h3>
+          <p>Hotové přehledové tabulky – například srovnání paušální daně vs. výdajového paušálu, evidence příjmů a výdajů nebo kontrolní checklisty na přelom roku.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3>Uzavřená komunita podnikatelů</h3>
+          <p>Prostor na Discordu pro sdílení praktických zkušeností, ověřených postupů a vzájemnou inspiraci s dalšími OSVČ a majiteli s.r.o.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pro koho to je / není -->
+  <section style="background: #F1F5F9;">
+    <div class="container">
+      <h2 class="section-title">Je tato komunita pro tebe?</h2>
+      <p class="section-subtitle">Férově na rovinu: co od členství čekat a co naopak neposkytujeme.</p>
+
+      <div class="grid-2">
+        <div class="fit-box">
+          <h3>Komunita je pro tebe, pokud:</h3>
+          <ul class="fit-list yes">
+            <li>Začínáš podnikat nebo už podnikáš jako OSVČ či s.r.o.</li>
+            <li>Chceš mít automaticky hlídané daňové a odvodové termíny.</li>
+            <li>Hledáš srozumitelné taháky, tabulky a orientaci v pravidlech (paušální daň, DPH, výdaje, slevy).</li>
+            <li>Chceš sdílet zkušenosti s dalšími podnikateli na jednom místě.</li>
+          </ul>
+        </div>
+
+        <div class="fit-box">
+          <h3>Komunita není pro tebe, pokud:</h3>
+          <ul class="fit-list no">
+            <li>Hledáš individuální daňové poradenství na míru od daňového poradce.</li>
+            <li>Potřebuješ zpracovat účetnictví nebo daňové přiznání na klíč.</li>
+            <li>Hledáš návody na obcházení zákona nebo nelegální krácení daní.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ceník -->
+  <section id="cenik">
+    <div class="container">
+      <h2 class="section-title">Jednoduché členství bez závazků</h2>
+      <p class="section-subtitle">Jeden tarif, okamžitý přístup ke všem materiálům i automatickému botovi.</p>
+
+      <div class="pricing-wrapper">
+        <div class="pricing-header">
+          <h3>TAXis VIP Členství</h3>
+          <div class="price-tag">199 Kč <span>/ měsíc</span></div>
+          <div class="price-vat">Konečná cena • Nejsem plátce DPH</div>
+        </div>
+        <div class="pricing-body">
+          <ul class="pricing-list">
+            <li>Pravidelná pondělní upozornění od Daňového hlídače</li>
+            <li>Kompletní knihovna všech PDF taháků a aktualizací</li>
+            <li>Přístup k Excel šablonám a kalkulačkám</li>
+            <li>Přístup do uzavřených VIP kanálů na Discordu</li>
+            <li>Možnost nákupu na IČO (automatická faktura z ARESu)</li>
+            <li>Zrušení předplatného kdykoliv jedním kliknutím</li>
+          </ul>
+
+          <!-- Až vytvoříš produkt v SimpleShopu, nahraď #SIMPLESHOP_ODKAZ přímým odkazem na prodejní formulář -->
+          <a href="#SIMPLESHOP_ODKAZ" class="pricing-btn">Vstoupit do VIP sekce (199 Kč / měs.)</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Důležité upozornění:</strong> Provozovatel není registrovaným daňovým poradcem ani advokátem. Veškeré materiály, šablony, příspěvky i upozornění bota mají výhradně obecný vzdělávací a informativní charakter a nenahrazují individuální daňové či právní poradenství.
+      </div>
+    </div>
+  </section>
+
+  <!-- Časté dotazy -->
+  <section style="background: #F1F5F9;">
+    <div class="container">
+      <h2 class="section-title">Časté dotazy</h2>
+      <p class="section-subtitle">Vše, co potřebuješ vědět před vstupem.</p>
+
+      <div class="faq-list">
+        <details>
+          <summary>Jak rychle po zaplacení získám přístup na Discord?</summary>
+          <p>Ihned po úspěšném provedení platby kartou ti náš systém automaticky přiřadí VIP roli na Discord serveru. Během několika minut uvidíš všechny zamčené kanály s taháky, tabulkami i hlídačem termínů.</p>
+        </details>
+
+        <details>
+          <summary>Dostanu fakturu na firmu (OSVČ / s.r.o.)?</summary>
+          <p>Ano. V platebním formuláři stačí zaškrtnout nákup na firmu a zadat své IČO. Systém automaticky načte údaje z ARESu a ihned po zaplacení ti pošle řádnou elektronickou fakturu na e-mail.</p>
+        </details>
+
+        <details>
+          <summary>Jak funguje opakovaná platba a jak členství zruším?</summary>
+          <p>Členství funguje jako klasické měsíční předplatné (199 Kč každých 30 dní). Předplatné můžeš kdykoliv bez udání důvodu zrušit přes odkaz v potvrzovacím e-mailu nebo zasláním zprávy na náš kontaktní e-mail nejpozději 24 hodin před dalším zúčtovacím obdobím.</p>
+        </details>
+
+        <details>
+          <summary>Nahrazuje členství účetní nebo daňového poradce?</summary>
+          <p>Ne. Komunita slouží jako praktický informační a vzdělávací servis, který ti pomůže zorientovat se v pojmech, hlídat termíny a ušetřit čas. Pro řešení konkrétních individuálních daňových případů doporučujeme konzultaci s registrovaným daňovým poradcem.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patička s povinnými údaji pro schválení platební brány -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Provozovatel služby</h4>
+          <p><strong>Samuel Spilka</strong></p>
+          <p>IČO: <strong>29952743</strong></p>
+          <p>Sídlo: Za Štěpnicí 311, 252 03 Řitka</p>
+          <p>Fyzická osoba zapsaná v živnostenském rejstříku. Nejsem plátce DPH.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontakt a podpora</h4>
+          <p>E-mail: <a href="mailto:taxis.socials@gmail.com" style="color: #93C5FD;">taxis.socials@gmail.com</a></p>
+          <p>Telefon: +420 702 181 101</p>
+          <p>Platforma: Discord (server TAXis)</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <button type="button" onclick="openModal('modal-vop')">Obchodní podmínky (VOP)</button>
+        <button type="button" onclick="openModal('modal-gdpr')">Zásady ochrany osobních údajů (GDPR)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modální okno: Obchodní podmínky -->
+  <div id="modal-vop" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-vop')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('modal-vop')" aria-label="Zavřít">&times;</button>
+      <h2>Obchodní podmínky (VOP)</h2>
+
+      <h3>1. Úvodní ustanovení a identifikace provozovatele</h3>
+      <p>1.1. Tyto obchodní podmínky (dále jen „VOP“) upravují práva a povinnosti mezi provozovatelem, kterým je <strong>Samuel Spilka</strong>, IČO: <strong>29952743</strong>, se sídlem <strong>Za Štěpnicí 311, 252 03 Řitka</strong>, zapsaný v živnostenském rejstříku (dále jen „Provozovatel“), a fyzickou či právnickou osobou uzavírající smlouvu prostřednictvím webového rozhraní (dále jen „Člen“).</p>
+      <p>1.2. Provozovatel není plátcem daně z přidané hodnoty (DPH). Kontaktní e-mail: <strong>taxis.socials@gmail.com</strong>.</p>
+
+      <h3>2. Předmět smlouvy a vyloučení daňového poradenství</h3>
+      <p>2.1. Předmětem smlouvy je zpřístupnění digitálního obsahu – placené členské sekce na platformě Discord, včetně PDF materiálů, šablon, komunitních kanálů a automatizovaných informačních upozornění (dále jen „Členství“).</p>
+      <p>2.2. <strong>Informační a vzdělávací charakter:</strong> Člen bere na vědomí, že Provozovatel není daňovým poradcem ve smyslu zákona č. 523/1992 Sb., o daňovém poradenství, ani advokátem či auditorem. Veškeré materiály, šablony, kalkulačky i upozornění automatizovaných nástrojů mají výhradně obecný vzdělávací a informativní charakter a nenahrazují individuální daňové, účetní ani právní poradenství.</p>
+      <p>2.3. Provozovatel neodpovídá za případnou škodu, pokuty či doměrky daně vzniklé v důsledku aplikace obecných informací na konkrétní situaci Člena.</p>
+
+      <h3>3. Cena, uzavření smlouvy a opakované platby</h3>
+      <p>3.1. Cena Členství činí <strong>199 Kč za jeden kalendářní měsíc</strong> (30 dní). Cena je konečná.</p>
+      <p>3.2. Odesláním objednávky a uhrazením platby Člen výslovně souhlasí s pravidelným automatickým strháváním částky 199 Kč jednou měsíčně až do doby, než předplatné zruší.</p>
+      <p>3.3. Člen může opakovanou platbu kdykoliv zrušit bez udání důvodu přes odkaz pro správu předplatného v potvrzovacím e-mailu nebo zasláním žádosti na e-mail Provozovatele nejpozději 24 hodin před koncem aktuálního zúčtovacího období. Po zrušení zůstává Členství aktivní do konce již uhrazeného období.</p>
+
+      <h3>4. Dodání digitálního obsahu a odstoupení od smlouvy</h3>
+      <p>4.1. Po úspěšném uhrazení platby je Členovi obratem zpřístupněn digitální obsah prostřednictvím automatického přidělení VIP role na platformě Discord.</p>
+      <p>4.2. <strong>Zánik práva na odstoupení od smlouvy:</strong> Je-li Člen spotřebitelem, bere na vědomí, že podle § 1837 písm. l) zákona č. 89/2012 Sb., občanského zákoníku, nemůže odstoupit od smlouvy o dodání digitálního obsahu, který není dodán na hmotném nosiči, poté, co bylo s plněním započato. Odesláním objednávky Člen výslovně žádá o zpřístupnění digitálního obsahu ihned po zaplacení (před uplynutím 14denní lhůty) a bere na vědomí, že tím jeho právo na odstoupení od smlouvy zaniká.</p>
+
+      <h3>5. Autorská práva a pravidla komunity</h3>
+      <p>5.1. Veškeré materiály zpřístupněné v rámci Členství jsou autorským dílem Provozovatele a jsou určeny výhradně pro vlastní potřebu Člena. Jakékoliv další šíření či přeprodej jsou zakázány.</p>
+
+      <h3>6. Závěrečná ustanovení</h3>
+      <p>6.1. K mimosoudnímu řešení spotřebitelských sporů je příslušná Česká obchodní inspekce (www.coi.cz). Tyto VOP nabývají účinnosti dnem <strong>9. 12. 2026</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Modální okno: GDPR -->
+  <div id="modal-gdpr" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-gdpr')">
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('modal-gdpr')" aria-label="Zavřít">&times;</button>
+      <h2>Zásady zpracování osobních údajů (GDPR)</h2>
+
+      <h3>1. Správce osobních údajů</h3>
+      <p>Správcem osobních údajů je <strong>Samuel Spilka</strong>, IČO: <strong>29952743</strong>, se sídlem <strong>Za Štěpnicí 311, 252 03 Řitka</strong>, e-mail: <strong>taxis.socials@gmail.com</strong>.</p>
+
+      <h3>2. Účel a právní základ zpracování</h3>
+      <ul>
+        <li><strong>Vyřízení objednávky a správa členství:</strong> Zpracováváme jméno, e-mail, případně IČO, fakturační adresu a uživatelské jméno/ID na Discordu za účelem plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR).</li>
+        <li><strong>Účetní a daňová evidence:</strong> Údaje na vystavených dokladech uchováváme po zákonem stanovenou dobu z důvodu plnění právních povinností (čl. 6 odst. 1 písm. c) GDPR).</li>
+      </ul>
+
+      <h3>3. Příjemci a zpracovatelé osobních údajů</h3>
+      <p>Pro zajištění provozu využíváme prověřené zpracovatele: fakturační systém <strong>SimpleShop</strong> (Redbit s.r.o.), platební bránu <strong>GoPay s.r.o.</strong> a komunikační platformu <strong>Discord</strong>. Osobní údaje nepředáváme třetím stranám k marketingovým účelům.</p>
+
+      <h3>4. Vaše práva</h3>
+      <p>Máte právo na přístup ke svým osobním údajům, jejich opravu či výmaz, omezení zpracování a právo podat stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz).</p>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.active').forEach(function (modal) {
+          modal.classList.remove('active');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
