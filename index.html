@@ -3,32 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAXis | Interaktivní prohlídka komunity pro OSVČ a s.r.o.</title>
-  <meta name="description" content="Projdi si interaktivní prohlídku Discord komunity TAXis pro OSVČ a majitele s.r.o. Studijní materiály, automatický Daňový hlídač a praktické šablony." />
+  <title>TAXis VIP | Interaktivní prohlídka komunity pro OSVČ a s.r.o.</title>
+  <meta name="description" content="Prostorová interaktivní prohlídka Discord komunity TAXis. Automatický Daňový hlídač, studijní materiály a praktické šablony pro OSVČ a s.r.o." />
   <style>
     :root {
+      --bg-obsidian: #050811;
+      --bg-panel: #0B1120;
+      --glass-bg: rgba(15, 23, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
       --navy: #0F294A;
-      --navy-light: #163863;
-      --blue: #1D4ED8;
-      --blue-hover: #1E40AF;
-      --taxis-green: #16A34A;
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --warning-bg: #FEFCE8;
-      --warning-border: #FDE047;
-      /* Discord dark palette */
-      --dc-rail: #1E1F22;
+      --blue: #2563EB;
+      --blue-glow: rgba(37, 99, 235, 0.45);
+      --emerald: #10B981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --dc-dark: #1E1F22;
       --dc-sidebar: #2B2D31;
       --dc-chat: #313338;
-      --dc-card: #2B2D31;
-      --dc-hover: #35373C;
-      --dc-active: #404249;
-      --dc-text: #DBDEE1;
-      --dc-muted: #949BA4;
-      --dc-blurple: #5865F2;
     }
 
     * {
@@ -39,787 +31,786 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      overflow-x: hidden;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* Top Bar */
+    /* Sticky Glass Navigation */
     header.topbar {
-      background: rgba(15, 41, 74, 0.97);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 13px 0;
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 50;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 14px 0;
     }
 
     .topbar-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 1.18rem;
       display: flex;
       align-items: center;
       gap: 10px;
       color: #fff;
       text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
     }
 
-    .brand-logo-box {
-      width: 28px;
-      height: 28px;
-      background: var(--taxis-green);
-      color: #fff;
-      border-radius: 7px;
-      display: inline-flex;
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 0.95rem;
+      color: #fff;
+      box-shadow: 0 0 18px var(--emerald-glow);
     }
 
-    .top-progress-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a.link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: #E2E8F0;
+      transition: color 0.2s ease;
     }
 
-    @media (max-width: 640px) {
-      .top-progress-pill {
+    .nav-links a.link:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links a.link {
         display: none;
       }
     }
 
     .nav-cta {
       background: #fff;
-      color: var(--navy);
-      padding: 8px 15px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
+      color: #050811;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 9px 18px;
+      border-radius: 999px;
       text-decoration: none;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .nav-cta:hover {
-      background: #F1F5F9;
       transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
     }
 
-    /* Compact Intro Hero */
-    .hero {
-      background:
-        radial-gradient(circle at 85% 15%, rgba(29, 78, 216, 0.28), transparent 45%),
-        linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #fff;
-      padding: 46px 0 54px;
+    /* =========================================================
+       1. HERO: 3D PERSPECTIVE CAROUSEL STAGE (Reels Style #1)
+       ========================================================= */
+    .hero-stage {
+      min-height: 100vh;
+      padding: 108px 0 64px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, var(--stage-glow, rgba(37, 99, 235, 0.28)) 0%, rgba(5, 8, 17, 0.96) 62%, #050811 100%);
+      transition: background 0.6s ease;
+    }
+
+    /* Subtle top podium ring */
+    .podium-halo {
+      width: 240px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.12), transparent 70%);
+      margin-bottom: 14px;
+      box-shadow: 0 10px 40px var(--stage-glow, rgba(37, 99, 235, 0.4));
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 10px;
       text-align: center;
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #E2E8F0;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+    .hero-title {
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      max-width: 820px;
+      margin: 0 auto 12px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .hero h1 {
-      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
-      line-height: 1.2;
-      font-weight: 800;
-      max-width: 780px;
-      margin: 0 auto 14px;
-      letter-spacing: -0.02em;
+    .hero-sub {
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 580px;
+      font-size: 0.98rem;
+      margin: 0 auto 32px;
     }
 
-    .hero p {
-      font-size: 1.04rem;
-      color: #CBD5E1;
-      max-width: 650px;
-      margin: 0 auto 24px;
-    }
-
-    .btn-start-tour {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 14px 28px;
-      border-radius: 10px;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.35);
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-start-tour:hover {
-      background: var(--blue-hover);
-      transform: translateY(-2px);
-    }
-
-    /* Interactive Tutorial Section */
-    .tour-section {
-      padding: 44px 0 64px;
-    }
-
-    /* Stepper Bar */
-    .tour-controller {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    }
-
-    .step-pills {
+    /* 3D Carousel Container */
+    .carousel-3d-viewport {
+      width: 100%;
+      max-width: 1040px;
+      height: 360px;
+      position: relative;
+      perspective: 1200px;
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
     }
 
-    .step-pill-btn {
-      background: #F1F5F9;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .carousel-card {
+      position: absolute;
+      width: 280px;
+      height: 330px;
+      border-radius: 22px;
+      padding: 24px;
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       cursor: pointer;
-      white-space: nowrap;
-      font-family: inherit;
-      transition: all 0.15s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease, border-color 0.4s ease;
+      user-select: none;
     }
 
-    .step-pill-btn:hover {
-      background: #E2E8F0;
-      color: var(--navy);
+    .carousel-card.is-center {
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.8), 0 0 40px var(--stage-glow, rgba(37, 99, 235, 0.35));
+      cursor: default;
     }
 
-    .step-pill-btn.active {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .step-pill-btn.done {
-      background: #EFF6FF;
-      color: var(--blue);
-      border-color: #BFDBFE;
-    }
-
-    .controller-main {
+    .card-top-tag {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .controller-info h2 {
-      font-size: 1.2rem;
-      color: var(--navy);
+      font-size: 0.72rem;
       font-weight: 800;
-      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93C5FD;
     }
 
-    .controller-info p {
-      font-size: 0.92rem;
-      color: var(--muted);
+    .card-lock-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      color: #E2E8F0;
     }
 
-    .controller-nav {
+    .card-center-visual {
+      my: auto;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(5, 8, 17, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-channel-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .card-channel-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .card-bottom h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .card-bottom p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .carousel-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 18px;
+      margin-top: 22px;
+      z-index: 10;
     }
 
-    .btn-step {
-      padding: 10px 18px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      font-family: inherit;
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
-    }
-
-    .btn-prev {
-      background: #fff;
-      color: var(--navy);
-    }
-
-    .btn-prev:hover:not(:disabled) {
-      background: #F1F5F9;
-    }
-
-    .btn-prev:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .btn-next {
-      background: var(--blue);
+    .c-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #fff;
-      border-color: var(--blue);
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .btn-next:hover {
-      background: var(--blue-hover);
-      transform: translateY(-1px);
+    .c-arrow:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.06);
     }
 
-    .btn-next.finish {
-      background: var(--taxis-green);
-      border-color: var(--taxis-green);
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    .c-active-label {
+      min-width: 210px;
+      text-align: center;
     }
 
-    /* Authentic Discord Replica */
-    .discord-app {
-      background: var(--dc-rail);
-      border-radius: 14px;
+    .c-active-label strong {
+      display: block;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .c-active-label span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       2. SCROLL-DRIVEN 3D STICKY INSPECTION (Reels 00:03-00:07)
+       ========================================================= */
+    .sticky-tour-wrapper {
+      position: relative;
+      height: 340vh;
+      background: linear-gradient(180deg, #050811 0%, #091326 50%, #050811 100%);
+    }
+
+    .sticky-viewport {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
       overflow: hidden;
-      border: 1px solid #3F4147;
-      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    .sticky-grid {
       display: grid;
-      grid-template-columns: 64px 255px 1fr 210px;
-      min-height: 540px;
-      color: var(--dc-text);
+      grid-template-columns: 1fr 1.15fr 44px;
+      gap: 32px;
+      align-items: center;
+      width: 100%;
     }
 
-    @media (max-width: 980px) {
-      .discord-app {
-        grid-template-columns: 245px 1fr;
+    @media (max-width: 900px) {
+      .sticky-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
       }
-      .dc-server-rail, .dc-members {
-        display: none;
+      .vertical-step-rail {
+        display: none !important;
       }
     }
 
-    @media (max-width: 680px) {
-      .discord-app {
+    .callout-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .callout-step-num {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #34D399;
+      margin-bottom: 8px;
+    }
+
+    .callout-panel h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .callout-panel p {
+      font-size: 0.95rem;
+      color: #CBD5E1;
+      margin-bottom: 16px;
+    }
+
+    .callout-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-tag {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+
+    /* 3D Tilting Discord Core Object */
+    .discord-3d-stage {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .discord-3d-monolith {
+      width: 100%;
+      max-width: 520px;
+      background: var(--dc-dark);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 50px rgba(37, 99, 235, 0.25);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .mono-header {
+      background: #232428;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #18191C;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .mono-body {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      min-height: 310px;
+    }
+
+    @media (max-width: 560px) {
+      .mono-body {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Left Server Rail */
-    .dc-server-rail {
-      background: var(--dc-rail);
-      padding: 12px 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      border-right: 1px solid #18191C;
+    .mono-sidebar {
+      background: var(--dc-sidebar);
+      padding: 12px 8px;
+      border-right: 1px solid #1E1F22;
+      font-size: 0.76rem;
     }
 
-    .rail-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #313338;
+    .mono-cat {
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
       color: #949BA4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .rail-icon.active-srv {
-      border-radius: 14px;
-      background: var(--taxis-green);
-      color: #fff;
-      font-size: 1.25rem;
-      position: relative;
-    }
-
-    .rail-icon.active-srv::before {
-      content: "";
-      position: absolute;
-      left: -10px;
-      width: 4px;
-      height: 32px;
-      background: #fff;
-      border-radius: 0 4px 4px 0;
-    }
-
-    .rail-sep {
-      width: 28px;
-      height: 2px;
-      background: #35373C;
-      border-radius: 2px;
-    }
-
-    /* Channel Sidebar */
-    .dc-sidebar {
-      background: var(--dc-sidebar);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid #232428;
-      max-height: 580px;
-      overflow-y: auto;
-    }
-
-    .dc-srv-title {
-      padding: 14px 16px;
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: #fff;
-      border-bottom: 1px solid #1F2023;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      background: var(--dc-sidebar);
-      z-index: 2;
-    }
-
-    .dc-channels-scroll {
-      padding: 10px 8px;
-    }
-
-    .dc-cat-group {
-      margin-bottom: 12px;
-      padding: 4px;
-      border-radius: 8px;
       border: 1px solid transparent;
       transition: all 0.25s ease;
     }
 
-    .dc-cat-group.highlighted {
-      background: rgba(88, 101, 242, 0.14);
-      border-color: rgba(88, 101, 242, 0.55);
-      box-shadow: 0 0 0 1px rgba(88, 101, 242, 0.25);
-    }
-
-    .dc-cat-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--dc-muted);
-      padding: 2px 6px 5px;
-      letter-spacing: 0.03em;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .dc-cat-group.highlighted .dc-cat-label {
-      color: #A5B4FC;
-    }
-
-    .dc-ch {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--dc-muted);
-      padding: 5px 8px;
-      border-radius: 5px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      font-family: inherit;
-      margin-bottom: 2px;
-    }
-
-    .dc-ch:hover {
-      background: var(--dc-hover);
-      color: var(--dc-text);
-    }
-
-    .dc-ch.active-ch {
-      background: var(--dc-active);
+    .mono-cat.active-zone {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: #3B82F6;
       color: #fff;
-      font-weight: 600;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.3);
     }
 
-    .lock-mini {
-      font-size: 0.72rem;
-      opacity: 0.75;
-    }
-
-    /* Main Chat Area */
-    .dc-chat {
+    .mono-main {
       background: var(--dc-chat);
+      padding: 18px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      position: relative;
     }
 
-    .dc-chat-header {
-      padding: 13px 18px;
-      border-bottom: 1px solid #232428;
+    /* Animated Hotspot Dot & Line */
+    .hotspot-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .hotspot-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
+    }
+
+    .shielded-preview-box {
+      background: #26282C;
+      border: 1px solid #3F4147;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .blur-bars {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+      filter: blur(4px);
+      opacity: 0.5;
+      user-select: none;
+    }
+
+    .blur-bar {
+      height: 9px;
+      background: #64748B;
+      border-radius: 4px;
+    }
+
+    /* Right Vertical Step Rail (like Reel #1) */
+    .vertical-step-rail {
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 10px;
     }
 
-    .dc-chat-header-title {
-      font-weight: 700;
-      color: #fff;
-      font-size: 0.95rem;
-    }
-
-    .dc-tour-badge {
-      background: var(--dc-blurple);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .dc-chat-body {
-      padding: 22px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .dc-welcome-banner {
-      background: linear-gradient(135deg, #23252A 0%, #1E293B 100%);
-      border: 1px solid #3F4147;
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-
-    .dc-welcome-kicker {
+    .v-step-num {
       font-size: 0.72rem;
       font-weight: 800;
-      color: #F87171;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
+      color: var(--text-muted);
+      transition: color 0.25s ease, transform 0.25s ease;
     }
 
-    .dc-welcome-banner h3 {
+    .v-step-num.active {
       color: #fff;
-      font-size: 1.15rem;
+      transform: scale(1.2);
+    }
+
+    .v-track {
+      width: 3px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .v-fill {
+      width: 100%;
+      height: 25%;
+      background: linear-gradient(180deg, #3B82F6, #10B981);
+      transition: height 0.25s ease;
+    }
+
+    /* =========================================================
+       3. FROSTED GLASS INTERACTIVE REVEAL (Reels Style #2)
+       ========================================================= */
+    .frost-section {
+      padding: 84px 0;
+      background: #050811;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-kicker {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #34D399;
+      margin-bottom: 8px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 38px;
+      font-size: 0.98rem;
+    }
+
+    .frost-vault {
+      position: relative;
+      max-width: 920px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      min-height: 360px;
+      cursor: crosshair;
+    }
+
+    /* Crisp underlying architecture grid (no spoilers, only tool names) */
+    .vault-underlay {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .vault-node {
+      background: rgba(5, 8, 17, 0.72);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .vault-node h4 {
+      color: #60A5FA;
+      font-size: 0.92rem;
       margin-bottom: 6px;
     }
 
-    .dc-welcome-banner p {
-      font-size: 0.9rem;
+    .vault-node p {
+      font-size: 0.82rem;
       color: #CBD5E1;
     }
 
-    /* Locked / Non-spoiler preview cards */
-    .spoiler-shield-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .locked-card {
-      background: #26282C;
-      border: 1px solid #3B3E45;
-      border-radius: 8px;
-      padding: 14px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .locked-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      color: #fff;
-    }
-
-    .locked-tag {
-      background: rgba(245, 158, 11, 0.16);
-      color: #FBBF24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 0.68rem;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: 700;
-    }
-
-    .locked-desc {
-      font-size: 0.82rem;
-      color: #B5BAC1;
-      margin-bottom: 10px;
-    }
-
-    /* Blurred mock content lines so zero real content leaks */
-    .blurred-lines {
+    /* Frosted Glass Overlay with radial spotlight hole following cursor */
+    .frost-glass-layer {
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(15, 23, 42, 0.58);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      filter: blur(4px);
-      user-select: none;
-      opacity: 0.55;
-    }
-
-    .b-line {
-      height: 9px;
-      background: #6D727E;
-      border-radius: 4px;
-    }
-
-    .dc-input-mock {
-      background: #383A40;
-      border-radius: 8px;
-      padding: 10px 14px;
-      color: #80848E;
-      font-size: 0.84rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Right Member Sidebar */
-    .dc-members {
-      background: var(--dc-sidebar);
-      padding: 16px 12px;
-      border-left: 1px solid #232428;
-    }
-
-    .dc-mem-cat {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--dc-muted);
-      margin-bottom: 8px;
-      margin-top: 12px;
-    }
-
-    .dc-mem-cat:first-child {
-      margin-top: 0;
-    }
-
-    .dc-member {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 5px 6px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      color: var(--dc-text);
-    }
-
-    .mem-av {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--navy);
-      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 800;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.3s ease;
+      -webkit-mask-image: radial-gradient(circle 140px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(0,0,0,0.35) 55%, black 100%);
+      mask-image: radial-gradient(circle 140px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(0,0,0,0.35) 55%, black 100%);
+    }
+
+    .frost-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: #fff;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       4. KINETIC BANNER & CHECKOUT (199 Kč / měsíc)
+       ========================================================= */
+    .kinetic-banner {
+      padding: 72px 0;
+      text-align: center;
       position: relative;
-      flex-shrink: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.18), transparent 65%);
     }
 
-    .mem-av::after {
-      content: "";
-      position: absolute;
-      bottom: -1px;
-      right: -1px;
-      width: 9px;
-      height: 9px;
-      background: #23A55A;
-      border: 2px solid var(--dc-sidebar);
-      border-radius: 50%;
-    }
-
-    .app-pill {
-      background: var(--dc-blurple);
-      color: #fff;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 1px 4px;
-      border-radius: 3px;
-    }
-
-    /* Final Payment / Unlock Section */
-    .checkout-section {
-      background: #F1F5F9;
-      padding: 68px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-tag {
-      display: block;
-      text-align: center;
-      color: var(--blue);
-      font-weight: 700;
-      font-size: 0.8rem;
+    .kinetic-bg-word {
+      font-size: clamp(2.6rem, 8vw, 6.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.06);
+      line-height: 0.95;
+      user-select: none;
+      margin-bottom: -18px;
     }
 
-    .section-title {
-      font-size: clamp(1.6rem, 3vw, 2rem);
-      font-weight: 800;
-      color: var(--navy);
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .section-subtitle {
-      text-align: center;
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 38px;
-      font-size: 1rem;
-    }
-
-    .pricing-wrapper {
+    .checkout-box {
       max-width: 520px;
       margin: 0 auto;
-      background: var(--surface);
-      border: 2px solid var(--navy);
-      border-radius: 16px;
+      background: linear-gradient(180deg, #0F172A 0%, #090E1A 100%);
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 14px 34px rgba(15, 41, 74, 0.1);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 45px rgba(37, 99, 235, 0.25);
+      text-align: left;
+      position: relative;
+      z-index: 2;
     }
 
-    .pricing-header {
-      background: var(--navy);
-      color: #fff;
-      padding: 28px;
+    .checkout-head {
+      background: linear-gradient(135deg, #0F294A 0%, #1E3A8A 100%);
+      padding: 30px;
       text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .pricing-header h3 {
-      font-size: 1.3rem;
+    .checkout-head h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
-    .price-tag {
-      font-size: 2.75rem;
-      font-weight: 800;
-      line-height: 1.1;
+    .price-big {
+      font-size: 2.9rem;
+      font-weight: 900;
+      line-height: 1.05;
     }
 
-    .price-tag span {
+    .price-big span {
       font-size: 1rem;
       font-weight: 500;
       color: #CBD5E1;
     }
 
-    .price-vat {
-      font-size: 0.82rem;
-      color: #94A3B8;
+    .price-note {
+      font-size: 0.8rem;
+      color: #93C5FD;
       margin-top: 6px;
     }
 
-    .pricing-body {
-      padding: 28px;
+    .checkout-body {
+      padding: 28px 30px 30px;
     }
 
-    .pricing-list {
+    .check-list {
       list-style: none;
-      margin-bottom: 24px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
+      margin-bottom: 26px;
     }
 
-    .pricing-list li {
+    .check-list li {
       padding-left: 26px;
       position: relative;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      color: #E2E8F0;
     }
 
-    .pricing-list li::before {
+    .check-list li::before {
       content: "✓";
       position: absolute;
       left: 0;
-      color: var(--taxis-green);
+      color: var(--emerald);
       font-weight: 900;
     }
 
-    .pricing-btn {
+    .btn-unlock {
       display: block;
       width: 100%;
       text-align: center;
-      background: var(--blue);
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
       color: #fff;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 15px 20px;
-      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      padding: 16px 22px;
+      border-radius: 12px;
       text-decoration: none;
-      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .pricing-btn:hover {
-      background: var(--blue-hover);
-      transform: translateY(-1px);
+    .btn-unlock:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(37, 99, 235, 0.55);
     }
 
-    .disclaimer-box {
-      margin-top: 28px;
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      border-radius: 10px;
-      padding: 16px 20px;
-      font-size: 0.88rem;
-      color: #713F12;
+    .legal-disclaimer {
       max-width: 780px;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 28px auto 0;
+      background: rgba(254, 252, 232, 0.06);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 0.84rem;
+      color: #FDE68A;
+      text-align: left;
     }
 
-    /* FAQ */
+    /* FAQ Accordion (Foire aux questions style) */
     .faq-section {
-      padding: 60px 0;
+      padding: 68px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .faq-list {
@@ -831,15 +822,15 @@
     }
 
     details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px 20px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 18px 22px;
     }
 
     summary {
       font-weight: 700;
-      color: var(--navy);
+      color: #fff;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -854,8 +845,7 @@
     summary::after {
       content: "+";
       font-size: 1.3rem;
-      color: var(--blue);
-      font-weight: 700;
+      color: #60A5FA;
     }
 
     details[open] summary::after {
@@ -864,16 +854,17 @@
 
     details p {
       margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
     /* Footer */
     footer {
-      background: var(--navy);
-      color: #CBD5E1;
-      padding: 44px 0;
-      font-size: 0.88rem;
+      background: #03050B;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 46px 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
     }
 
     .footer-grid {
@@ -882,13 +873,13 @@
       justify-content: space-between;
       gap: 24px;
       padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .footer-col h4 {
       color: #fff;
       margin-bottom: 8px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .footer-links {
@@ -901,10 +892,10 @@
     .footer-links button {
       background: none;
       border: none;
-      color: #93C5FD;
+      color: #60A5FA;
       text-decoration: underline;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-family: inherit;
     }
 
@@ -917,7 +908,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
       z-index: 100;
       padding: 20px;
       overflow-y: auto;
@@ -930,22 +922,23 @@
     }
 
     .modal-card {
-      background: #fff;
+      background: #0F172A;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       max-width: 760px;
       width: 100%;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 28px 32px;
       margin: 30px auto;
       position: relative;
-      color: var(--text);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      color: #E2E8F0;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
     }
 
     .modal-close {
       position: absolute;
       top: 18px;
       right: 20px;
-      background: #F1F5F9;
+      background: rgba(255, 255, 255, 0.1);
       border: none;
       width: 34px;
       height: 34px;
@@ -953,26 +946,26 @@
       font-size: 1.2rem;
       font-weight: 700;
       cursor: pointer;
-      color: var(--navy);
+      color: #fff;
     }
 
     .modal-card h2 {
-      color: var(--navy);
+      color: #fff;
       margin-bottom: 16px;
       padding-right: 36px;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
     }
 
     .modal-card h3 {
-      color: var(--navy);
+      color: #93C5FD;
       margin-top: 18px;
       margin-bottom: 6px;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
 
     .modal-card p, .modal-card li {
-      font-size: 0.92rem;
-      color: var(--muted);
+      font-size: 0.9rem;
+      color: #CBD5E1;
       margin-bottom: 8px;
     }
 
@@ -987,202 +980,172 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#" class="brand">
-        <span class="brand-logo-box">$</span> TAXis
+        <span class="brand-icon">$</span> TAXis
       </a>
-      <div class="top-progress-pill" id="top-step-indicator">Průvodce serverem: Krok 1 z 6</div>
-      <a href="#cenik" class="nav-cta">Odemknout VIP • 199 Kč</a>
+      <nav class="nav-links">
+        <a href="#carousel-stage" class="link">3D Přehled</a>
+        <a href="#inspekce" class="link">Průvodce serverem</a>
+        <a href="#trezor" class="link">Architektura</a>
+        <a href="#cenik" class="nav-cta">Odemknout VIP • 199 Kč</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Úvodní sekce -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">Interaktivní prohlídka komunity TAXis</div>
-      <h1>Projdi si náš Discord server krok za krokem ještě před vstupem</h1>
-      <p>
-        Žádné kupování zajíce v pytli. Klikni na průvodce níže a podívej se, jak je komunita TAXis poskládaná, jaké sekce v ní najdeš a jak funguje automatický hlídač termínů.
-      </p>
-      <a href="#pruvodce" class="btn-start-tour">Spustit interaktivní prohlídku ↓</a>
+  <!-- 1. HERO: 3D PROSTOROVÝ KARUSEL SEKCÍ -->
+  <section id="carousel-stage" class="hero-stage">
+    <div class="podium-halo"></div>
+    <div class="hero-kicker">Oficiální komunita pro OSVČ a majitele s.r.o.</div>
+    <h1 class="hero-title">Prozkoumej ekosystém TAXis</h1>
+    <p class="hero-sub">Otoč si 3D přehled jednotlivých sekcí našeho Discord serveru a pak plynule sjeď dolů pro interaktivní prohlídku.</p>
+
+    <div class="carousel-3d-viewport" id="carousel-viewport">
+      <!-- Karty vkládá JS -->
+    </div>
+
+    <div class="carousel-controls">
+      <button type="button" class="c-arrow" onclick="moveCarousel(-1)" aria-label="Předchozí sekce">‹</button>
+      <div class="c-active-label">
+        <strong id="c-title">Studijní materiály</strong>
+        <span id="c-subtitle">Sekce 2 z 5 • Klikni na šipky nebo sjeď níže</span>
+      </div>
+      <button type="button" class="c-arrow" onclick="moveCarousel(1)" aria-label="Další sekce">›</button>
     </div>
   </section>
 
-  <!-- Interaktivní tutorial Discordem -->
-  <section id="pruvodce" class="tour-section">
-    <div class="container">
-
-      <!-- Ovládací panel průvodce -->
-      <div class="tour-controller">
-        <div class="step-pills" id="step-pills">
-          <button type="button" class="step-pill-btn active" onclick="goToStep(0)">1. Start &amp; Orientace</button>
-          <button type="button" class="step-pill-btn" onclick="goToStep(1)">2. Studijní materiály</button>
-          <button type="button" class="step-pill-btn" onclick="goToStep(2)">3. Daňový hlídač (Bot)</button>
-          <button type="button" class="step-pill-btn" onclick="goToStep(3)">4. Kalkulačky &amp; Pomocníci</button>
-          <button type="button" class="step-pill-btn" onclick="goToStep(4)">5. Komunita &amp; Dotazy</button>
-          <button type="button" class="step-pill-btn" onclick="goToStep(5)">6. Odemčení přístupu</button>
-        </div>
-
-        <div class="controller-main">
-          <div class="controller-info">
-            <h2 id="step-title">Krok 1 z 6: Vítejte v komunitě TAXis a rychlá orientace</h2>
-            <p id="step-desc">Po vstupu na server tě přivítá přehledný rozcestník, pravidla a automatické přiřazení role.</p>
-          </div>
-          <div class="controller-nav">
-            <button type="button" class="btn-step btn-prev" id="btn-prev" onclick="prevStep()" disabled>← Zpět</button>
-            <button type="button" class="btn-step btn-next" id="btn-next" onclick="nextStep()">Další krok →</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Autentický náhled rozhraní Discordu TAXis -->
-      <div class="discord-app">
-        <!-- Lišta serverů vlevo -->
-        <div class="dc-server-rail">
-          <div class="rail-icon active-srv" title="TAXis">$</div>
-          <div class="rail-sep"></div>
-          <div class="rail-icon" title="Další servery">OSVČ</div>
-          <div class="rail-icon" title="Další servery">s.r.o</div>
-        </div>
-
-        <!-- Levý panel s kategoriemi a kanály dle reálného serveru -->
-        <div class="dc-sidebar">
-          <div>
-            <div class="dc-srv-title">
-              <span>TAXis</span>
-              <span style="font-size: 0.72rem; color: #949BA4;">Komunita</span>
+  <!-- 2. SCROLL-DRIVEN 3D STICKY INSPEKCE SERVERU -->
+  <section id="inspekce" class="sticky-tour-wrapper">
+    <div class="sticky-viewport">
+      <div class="container">
+        <div class="sticky-grid">
+          <!-- Levý glassmorphism panel s popisem kroku -->
+          <div class="callout-panel" id="callout-panel">
+            <span class="callout-step-num" id="insp-kicker">Krok 01 / 04 • Orientace</span>
+            <h2 id="insp-title">Přehledná mapa od první minuty</h2>
+            <p id="insp-desc">Po vstupu na server tě uvítá kanál #úvod a #průvodce. Systém ti automaticky přidělí roli a odemkne všechny uzamčené sekce bez čekání.</p>
+            <div class="callout-tags" id="insp-tags">
+              <span class="c-tag">#🚀úvod🚀</span>
+              <span class="c-tag">#role</span>
+              <span class="c-tag">#🗺️průvodce🗺️</span>
             </div>
+          </div>
 
-            <div class="dc-channels-scroll">
-              <!-- Krok 1: Úvod & Informace -->
-              <div class="dc-cat-group highlighted" id="cat-uvod" onclick="goToStep(0)">
-                <div class="dc-cat-label"><span>úvod &amp; informace</span><span>Krok 1</span></div>
-                <button type="button" class="dc-ch active-ch"><span># 🚀úvod🚀</span></button>
-                <button type="button" class="dc-ch"><span># role</span></button>
-                <button type="button" class="dc-ch"><span># 📋pravidla-info📋</span></button>
-                <button type="button" class="dc-ch"><span># 🗺️průvodce🗺️</span></button>
-                <button type="button" class="dc-ch"><span># 👋představte-se👋</span></button>
+          <!-- Středový naklánějící se 3D model Discord serveru -->
+          <div class="discord-3d-stage">
+            <div class="discord-3d-monolith" id="dc-monolith">
+              <div class="mono-header">
+                <span>$ TAXis • Náhled struktury</span>
+                <span style="color: #34D399; font-size: 0.75rem;">● VIP Zóna</span>
               </div>
-
-              <!-- Krok 2: Studijní materiály -->
-              <div class="dc-cat-group" id="cat-materialy" onclick="goToStep(1)">
-                <div class="dc-cat-label"><span>studijní materiály</span><span>Krok 2</span></div>
-                <button type="button" class="dc-ch"><span># 📘jak-začít📘</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 📊daňová-optimalizace📊</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 📈daňová-optimalizace-2📊</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 🧾hraniční-výdaje🧾</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 💼účetnictví-vs-evidence💼</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 🏢osvč-vs-sro🏢</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 💰dip-penzijko💰</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 🏷️slevy-na-dani🏷️</span><span class="lock-mini">🔒</span></button>
-              </div>
-
-              <!-- Krok 3: Boti -->
-              <div class="dc-cat-group" id="cat-boti" onclick="goToStep(2)">
-                <div class="dc-cat-label"><span>boti</span><span>Krok 3</span></div>
-                <button type="button" class="dc-ch"><span># 🤖daňový-hlídač🤖</span><span class="lock-mini">🔒</span></button>
-              </div>
-
-              <!-- Krok 4: Pomocníci -->
-              <div class="dc-cat-group" id="cat-pomocnici" onclick="goToStep(3)">
-                <div class="dc-cat-label"><span>pomocníci</span><span>Krok 4</span></div>
-                <button type="button" class="dc-ch"><span># 🧮mzdy-kalkulačka🧮</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 📝daňová-evidence📝</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 📑tabulka-faktur📑</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 🚗kniha-jízd🚗</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 💸cash-flow-plánovač💸</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># ⏱️hodinová-sazba-kalkulačka⏱️</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 🏠majetková-evidence-a-odpisy🏠</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 🧾generátor-faktur🧾</span><span class="lock-mini">🔒</span></button>
-              </div>
-
-              <!-- Krok 5: Komunita a zpětná vazba -->
-              <div class="dc-cat-group" id="cat-komunita" onclick="goToStep(4)">
-                <div class="dc-cat-label"><span>diskuze &amp; zpětná vazba</span><span>Krok 5</span></div>
-                <button type="button" class="dc-ch"><span># ❓dotazy❓</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 🤝networking🤝</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 💬pokec💬</span><span class="lock-mini">🔒</span></button>
-                <button type="button" class="dc-ch"><span># 💡 | zpětná-vazba-server</span></button>
-                <button type="button" class="dc-ch"><span># ⭐ | recenze-materiálů</span></button>
+              <div class="mono-body">
+                <div class="mono-sidebar">
+                  <div class="mono-cat active-zone" id="zone-0">úvod &amp; informace</div>
+                  <div class="mono-cat" id="zone-1">studijní materiály 🔒</div>
+                  <div class="mono-cat" id="zone-2">boti • hlídač 🔒</div>
+                  <div class="mono-cat" id="zone-3">pomocníci (8×) 🔒</div>
+                </div>
+                <div class="mono-main">
+                  <div>
+                    <div class="hotspot-indicator">
+                      <span class="hotspot-dot"></span>
+                      <span id="mono-hotspot-label">Aktivní zóna: Rozcestník</span>
+                    </div>
+                    <div class="shielded-preview-box">
+                      <div style="font-weight: 700; font-size: 0.88rem; color: #fff; margin-bottom: 4px;" id="mono-box-title">
+                        Uvítací rozcestník a přiřazení role
+                      </div>
+                      <div style="font-size: 0.8rem; color: #94A3B8;" id="mono-box-text">
+                        Jasná pravidla a okamžitá aktivace přístupu po dokončení platby.
+                      </div>
+                      <div class="blur-bars" id="mono-blur-bars" style="display: none;">
+                        <div class="blur-bar" style="width: 92%;"></div>
+                        <div class="blur-bar" style="width: 78%;"></div>
+                        <div class="blur-bar" style="width: 85%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="font-size: 0.74rem; color: #64748B; display: flex; justify-content: space-between;">
+                    <span>Scrolluj dolů pro další krok</span>
+                    <span>Obsah chráněn 🔒</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Prostřední okno s obsahem daného kroku (bez prozrazení placeného obsahu) -->
-        <div class="dc-chat">
-          <div class="dc-chat-header">
-            <span class="dc-chat-header-title" id="dc-active-header"># 🚀úvod🚀</span>
-            <span class="dc-tour-badge" id="dc-active-badge">Náhled struktury • Krok 1/6</span>
-          </div>
-
-          <div class="dc-chat-body">
-            <div id="dc-stage-content">
-              <!-- Dynamicky měněno přes JS -->
+          <!-- Pravý vertikální indikátor kroků (jako ve videu) -->
+          <div class="vertical-step-rail">
+            <span class="v-step-num active" id="vnum-0">01</span>
+            <div class="v-track">
+              <div class="v-fill" id="v-fill"></div>
             </div>
-
-            <div class="dc-input-mock">
-              <span id="dc-input-placeholder">Prohlížíš si interaktivní ukázku serveru TAXis...</span>
-              <span style="font-size: 0.75rem; color: #949BA4;">Obsah chráněn 🔒</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pravý panel členů dle reálného serveru -->
-        <div class="dc-members">
-          <div class="dc-mem-cat">Online — 3</div>
-          <div class="dc-member">
-            <div class="mem-av" style="background: #5865F2;">BP</div>
-            <span>bot py 1 <span class="app-pill">APP</span></span>
-          </div>
-          <div class="dc-member">
-            <div class="mem-av" style="background: #0284C7;">CB</div>
-            <span>Carl-bot <span class="app-pill">APP</span></span>
-          </div>
-          <div class="dc-member">
-            <div class="mem-av" style="background: #16A34A;">SS</div>
-            <span>samspilka 👑</span>
-          </div>
-
-          <div class="dc-mem-cat">Role na serveru</div>
-          <div class="dc-member" style="color: #93C5FD; font-weight: 600;">
-            <span style="width: 10px; height: 10px; border-radius: 50%; background: #3B82F6; display: inline-block;"></span>
-            <span>@VIP Člen TAXis</span>
+            <span class="v-step-num" id="vnum-3">04</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Závěrečný krok: Platba a odemčení VIP přístupu -->
-  <section id="cenik" class="checkout-section">
+  <!-- 3. INTERAKTIVNÍ MATNÉ SKLO (Reels Style #2) -->
+  <section id="trezor" class="frost-section">
     <div class="container">
-      <span class="section-tag">Závěr prohlídky • Odemčení přístupu</span>
-      <h2 class="section-title">Chceš odemknout všechny kanály a nástroje?</h2>
-      <p class="section-subtitle">
-        Po dokončení platby ti systém automaticky přiřadí VIP roli na Discordu a okamžitě se ti odemknou všechny studijní materiály, kalkulačky i Daňový hlídač.
-      </p>
+      <div class="section-kicker">Interaktivní rentgen serveru</div>
+      <h2 class="section-heading">Přejeď kurzorem přes matné sklo</h2>
+      <p class="section-lead">Podívej se pod povrch na celkovou architekturu nástrojů v komunitě TAXis. Samotné výpočty a PDF taháky zůstávají zamčené pro členy.</p>
 
-      <div class="pricing-wrapper">
-        <div class="pricing-header">
-          <h3>TAXis VIP Členství</h3>
-          <div class="price-tag">199 Kč <span>/ měsíc</span></div>
-          <div class="price-vat">Konečná cena • Nejsem plátce DPH</div>
+      <div class="frost-vault" id="frost-vault">
+        <div class="vault-underlay">
+          <div class="vault-node">
+            <h4>📚 8× Studijní materiály</h4>
+            <p>Od základů živnosti přes výdajové paušály, hranice DPH až po srovnání OSVČ vs. s.r.o. a slevy na dani.</p>
+          </div>
+          <div class="vault-node">
+            <h4>🤖 Automatický Daňový hlídač</h4>
+            <p>Vlastní bot sledující pravidelné termíny záloh, daňových přiznání a legislativních změn.</p>
+          </div>
+          <div class="vault-node">
+            <h4>🧮 8× Praktické pomocníky</h4>
+            <p>Kalkulačka mezd, hodinová sazba, daňová evidence, kniha jízd, cash-flow plánovač a generátor faktur.</p>
+          </div>
+          <div class="vault-node">
+            <h4>💬 Komunita &amp; Networking</h4>
+            <p>Uzavřené kanály #dotazy a #networking pro sdílení zkušeností mezi podnikateli.</p>
+          </div>
         </div>
-        <div class="pricing-body">
-          <ul class="pricing-list">
-            <li>Odemčení všech 8 kanálů v sekci <strong>studijní materiály</strong></li>
-            <li>Přístup ke všem 8 nástrojům v sekci <strong>pomocníci</strong> (kalkulačky a tabulky)</li>
-            <li>Automatický <strong>Daňový hlídač</strong> s pravidelným přehledem termínů</li>
+
+        <div class="frost-glass-layer" id="frost-glass">
+          <span class="frost-badge">Přejeď myší nebo prstem pro odhalení struktury</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ZÁVĚR PROHLÍDKY & ODEMČENÍ PŘÍSTUPU -->
+  <section id="cenik" class="kinetic-banner">
+    <div class="container">
+      <div class="kinetic-bg-word">ŽÁDNÝ CHAOS V DANÍCH</div>
+
+      <div class="checkout-box">
+        <div class="checkout-head">
+          <h3>Odemkni kompletní VIP server TAXis</h3>
+          <div class="price-big">199 Kč <span>/ měsíc</span></div>
+          <div class="price-note">Konečná cena • Nejsem plátce DPH</div>
+        </div>
+        <div class="checkout-body">
+          <ul class="check-list">
+            <li>Okamžité odemčení všech 8 kanálů v sekci <strong>studijní materiály</strong></li>
+            <li>Přístup ke všem 8 šablonám a kalkulačkám v sekci <strong>pomocníci</strong></li>
+            <li>Pravidelná upozornění od automatického <strong>Daňového hlídače</strong></li>
             <li>Přístup do komunitních kanálů <strong>#dotazy</strong> a <strong>#networking</strong></li>
             <li>Možnost nákupu na IČO (automatická faktura z ARESu)</li>
             <li>Zrušení předplatného kdykoliv jedním kliknutím</li>
           </ul>
 
           <!-- Až vytvoříš produkt v SimpleShopu, nahraď #SIMPLESHOP_ODKAZ přímým odkazem na prodejní formulář -->
-          <a href="#SIMPLESHOP_ODKAZ" class="pricing-btn">Odemknout VIP přístup (199 Kč / měs.)</a>
+          <a href="#SIMPLESHOP_ODKAZ" class="btn-unlock">Odemknout VIP přístup (199 Kč / měs.)</a>
         </div>
       </div>
 
-      <div class="disclaimer-box">
+      <div class="legal-disclaimer">
         <strong>Důležité upozornění:</strong> Provozovatel není registrovaným daňovým poradcem ani advokátem. Veškeré materiály, šablony, kalkulačky, příspěvky i upozornění bota mají výhradně obecný vzdělávací a informativní charakter a nenahrazují individuální daňové či právní poradenství.
       </div>
     </div>
@@ -1191,13 +1154,14 @@
   <!-- Časté dotazy -->
   <section class="faq-section">
     <div class="container">
-      <h2 class="section-title">Časté dotazy</h2>
-      <p class="section-subtitle">Vše, co potřebuješ vědět před vstupem.</p>
+      <div class="section-kicker">FAQ</div>
+      <h2 class="section-heading">Časté dotazy</h2>
+      <p class="section-lead">Vše, co potřebuješ vědět před aktivací členství.</p>
 
       <div class="faq-list">
         <details>
           <summary>Jak rychle po zaplacení se mi zamčené kanály odemknou?</summary>
-          <p>Ihned po úspěšném provedení platby kartou ti systém automaticky přiřadí VIP roli na Discord serveru TAXis. Během několika minut se ti zpřístupní všechny sekce z prohlídky výše.</p>
+          <p>Ihned po úspěšném provedení platby kartou ti systém automaticky přiřadí VIP roli na Discord serveru TAXis. Během několika minut uvidíš všechny uzamčené kanály.</p>
         </details>
 
         <details>
@@ -1218,7 +1182,7 @@
     </div>
   </section>
 
-  <!-- Patička s povinnými údaji -->
+  <!-- Patička -->
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -1232,7 +1196,7 @@
 
         <div class="footer-col">
           <h4>Kontakt a podpora</h4>
-          <p>E-mail: <a href="mailto:taxis.socials@gmail.com" style="color: #93C5FD;">taxis.socials@gmail.com</a></p>
+          <p>E-mail: <a href="mailto:taxis.socials@gmail.com" style="color: #60A5FA;">taxis.socials@gmail.com</a></p>
           <p>Telefon: +420 702 181 101</p>
           <p>Platforma: Discord (server TAXis)</p>
         </div>
@@ -1245,7 +1209,7 @@
     </div>
   </footer>
 
-  <!-- Modální okno: Obchodní podmínky -->
+  <!-- Modální okno: VOP -->
   <div id="modal-vop" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-vop')">
     <div class="modal-card">
       <button type="button" class="modal-close" onclick="closeModal('modal-vop')" aria-label="Zavřít">&times;</button>
@@ -1301,222 +1265,245 @@
   </div>
 
   <script>
-    const tourSteps = [
+    // =========================================================
+    // 1. 3D CAROUSEL LOGIC (Reels Style #1)
+    // =========================================================
+    const carouselItems = [
       {
-        catId: 'cat-uvod',
-        header: '# 🚀úvod🚀 • Rozcestník komunity',
-        title: 'Krok 1 z 6: Vítejte v komunitě TAXis a rychlá orientace',
-        desc: 'Po vstupu na server tě přivítá přehledný rozcestník, pravidla a automatické přiřazení role.',
-        html: `
-          <div class="dc-welcome-banner">
-            <div class="dc-welcome-kicker">▼ Oficiální komunita ▼</div>
-            <h3>🚀 VÍTEJTE V KOMUNITĚ TAXis 🚀</h3>
-            <p>Komplexní zázemí pro OSVČ a majitele s.r.o. Většina podnikatelů platí na daních více, než musí – často jen proto, že nemají čas sledovat neustále se měnící legislativu.</p>
-          </div>
-          <div class="spoiler-shield-grid">
-            <div class="locked-card">
-              <div class="locked-card-top"><span># role</span><span class="locked-tag">Automaticky</span></div>
-              <div class="locked-desc">Hned po zaplacení ti náš systém přiřadí roli <strong>@VIP Člen</strong> a odemkne všechny uzamčené sekce serveru.</div>
-            </div>
-            <div class="locked-card">
-              <div class="locked-card-top"><span># 🗺️průvodce🗺️</span><span class="locked-tag">Přehled</span></div>
-              <div class="locked-desc">Jasná mapa všech kanálů, abys během pár sekund našel přesně to, co zrovna řešíš.</div>
-            </div>
-          </div>
-        `
+        tag: 'Sekce 01',
+        lock: 'Otevřeno',
+        title: 'Úvod & Orientace',
+        desc: 'Rozcestník serveru, pravidla a automatické přiřazení VIP role ihned po vstupu.',
+        glow: 'rgba(16, 185, 129, 0.32)',
+        channels: ['# 🚀úvod🚀', '# role', '# 📋pravidla-info📋', '# 🗺️průvodce🗺️']
       },
       {
-        catId: 'cat-materialy',
-        header: 'Kategorie: studijní materiály (8 kanálů)',
-        title: 'Krok 2 z 6: Studijní materiály rozdělené podle témat',
-        desc: 'Každé klíčové téma má vlastní kanál se strukturovaným PDF návodem. Konkrétní obsah je zde skrytý.',
-        html: `
-          <div class="dc-welcome-banner">
-            <div class="dc-welcome-kicker">📚 Knihovna ověřených postupů</div>
-            <h3>8 samostatných kanálů od základů až po pokročilá témata</h3>
-            <p>Místo hledání v nepřehledných vláknech máš každé téma v samostatném kanálu (#jak-začít, #daňová-optimalizace, #hraniční-výdaje, #osvč-vs-sro, #dip-penzijko, #slevy-na-dani).</p>
-          </div>
-          <div class="spoiler-shield-grid">
-            <div class="locked-card">
-              <div class="locked-card-top"><span>📄 PDF Průvodci</span><span class="locked-tag">🔒 VIP Obsah</span></div>
-              <div class="locked-desc">Kompletní návody a jednostránkové taháky připravené ke stažení.</div>
-              <div class="blurred-lines">
-                <div class="b-line" style="width: 92%;"></div>
-                <div class="b-line" style="width: 78%;"></div>
-                <div class="b-line" style="width: 85%;"></div>
-              </div>
-            </div>
-            <div class="locked-card">
-              <div class="locked-card-top"><span>⚖️ Porovnání režimů</span><span class="locked-tag">🔒 VIP Obsah</span></div>
-              <div class="locked-desc">Přehledné rozdíly mezi paušálem, daňovou evidencí, účetnictvím a s.r.o.</div>
-              <div class="blurred-lines">
-                <div class="b-line" style="width: 88%;"></div>
-                <div class="b-line" style="width: 70%;"></div>
-                <div class="b-line" style="width: 82%;"></div>
-              </div>
-            </div>
-          </div>
-        `
+        tag: 'Sekce 02',
+        lock: '🔒 VIP Obsah',
+        title: 'Studijní materiály',
+        desc: '8 tematických PDF průvodců od startu živnosti po optimalizace a slevy.',
+        glow: 'rgba(37, 99, 235, 0.36)',
+        channels: ['# 📘jak-začít📘', '# 📊daňová-optimalizace', '# 🏢osvč-vs-sro🏢', '# 🏷️slevy-na-dani🏷️']
       },
       {
-        catId: 'cat-boti',
-        header: '# 🤖daňový-hlídač🤖 • Automatický systém',
-        title: 'Krok 3 z 6: Automatický Daňový hlídač',
-        desc: 'Vlastní naprogramovaný bot sleduje důležité termíny a změny za tebe.',
-        html: `
-          <div class="dc-welcome-banner">
-            <div class="dc-welcome-kicker">🤖 Automatizace na serveru</div>
-            <h3>Daňový hlídač tě včas upozorní na důležité povinnosti</h3>
-            <p>Už nemusíš neustále kontrolovat kalendář záloh, přehledů nebo daňového přiznání. Bot posílá pravidelné přehledy přímo do kanálu.</p>
-          </div>
-          <div class="locked-card" style="margin-top: 12px;">
-            <div class="locked-card-top"><span>🤖 Ukázka hlášení Daňového hlídače</span><span class="locked-tag">🔒 Detail skryt</span></div>
-            <div class="locked-desc">Každé pondělí přehled aktuálních termínů, splatností záloh a důležitých legislativních novinek.</div>
-            <div class="blurred-lines">
-              <div class="b-line" style="width: 95%;"></div>
-              <div class="b-line" style="width: 84%;"></div>
-              <div class="b-line" style="width: 90%;"></div>
-              <div class="b-line" style="width: 65%;"></div>
-            </div>
-          </div>
-        `
+        tag: 'Sekce 03',
+        lock: '🔒 Automatizace',
+        title: 'Daňový hlídač',
+        desc: 'Vlastní Discord bot hlídající termíny záloh, přiznání a legislativní novinky.',
+        glow: 'rgba(99, 102, 241, 0.36)',
+        channels: ['# 🤖daňový-hlídač🤖', '• Pondělní reporty', '• Hlídání splatností', '• Upozornění na změny']
       },
       {
-        catId: 'cat-pomocnici',
-        header: 'Kategorie: pomocníci (8 kalkulaček a šablon)',
-        title: 'Krok 4 z 6: Praktické kalkulačky, šablony a generátory',
-        desc: 'Hotové pracovní nástroje pro každodenní administrativu OSVČ i s.r.o.',
-        html: `
-          <div class="dc-welcome-banner">
-            <div class="dc-welcome-kicker">🛠️ Sekce Pomocníci</div>
-            <h3>8 hotových nástrojů, které ti ušetří hodiny ruční práce</h3>
-            <p>V kategorii <strong>pomocníci</strong> najdeš samostatné kanály pro kalkulačku mezd, daňovou evidenci, tabulku faktur, knihu jízd, cash-flow plánovač, hodinovou sazbu, odpisy majetku i generátor faktur.</p>
-          </div>
-          <div class="spoiler-shield-grid">
-            <div class="locked-card">
-              <div class="locked-card-top"><span>📊 Kalkulačky &amp; Cash-flow</span><span class="locked-tag">🔒 VIP Nástroje</span></div>
-              <div class="locked-desc">Mzdy, hodinová sazba a plánování peněžních toků přehledně na jednom místě.</div>
-              <div class="blurred-lines">
-                <div class="b-line" style="width: 90%;"></div>
-                <div class="b-line" style="width: 75%;"></div>
-              </div>
-            </div>
-            <div class="locked-card">
-              <div class="locked-card-top"><span>📑 Evidence &amp; Fakturace</span><span class="locked-tag">🔒 VIP Nástroje</span></div>
-              <div class="locked-desc">Daňová evidence, tabulka faktur, kniha jízd, majetek a generátor faktur.</div>
-              <div class="blurred-lines">
-                <div class="b-line" style="width: 86%;"></div>
-                <div class="b-line" style="width: 72%;"></div>
-              </div>
-            </div>
-          </div>
-        `
+        tag: 'Sekce 04',
+        lock: '🔒 8 Nástrojů',
+        title: 'Pomocníci & Kalkulačky',
+        desc: 'Připravené tabulky a kalkulačky pro mzdy, fakturaci, odpisy a cash-flow.',
+        glow: 'rgba(14, 165, 233, 0.34)',
+        channels: ['# 🧮mzdy-kalkulačka', '# 📝daňová-evidence', '# 💸cash-flow-plánovač', '# 🧾generátor-faktur']
       },
       {
-        catId: 'cat-komunita',
-        header: 'Kategorie: diskuze & zpětná vazba',
-        title: 'Krok 5 z 6: Komunita podnikatelů, dotazy a networking',
-        desc: 'Místo pro sdílení zkušeností z praxe a návrhy na další rozšíření serveru.',
-        html: `
-          <div class="dc-welcome-banner">
-            <div class="dc-welcome-kicker">💬 Komunitní zázemí</div>
-            <h3>Nejste na podnikání sami</h3>
-            <p>V kanálech <strong>#❓dotazy❓</strong>, <strong>#🤝networking🤝</strong> a <strong>#💬pokec💬</strong> můžeš diskutovat s ostatními OSVČ a majiteli s.r.o., sdílet kontakty a ověřené postupy z praxe.</p>
-          </div>
-          <div class="spoiler-shield-grid">
-            <div class="locked-card">
-              <div class="locked-card-top"><span># ❓dotazy❓</span><span class="locked-tag">🔒 VIP Diskuze</span></div>
-              <div class="locked-desc">Prostor pro tvoje praktické otázky z fungování OSVČ i s.r.o.</div>
-              <div class="blurred-lines">
-                <div class="b-line" style="width: 88%;"></div>
-                <div class="b-line" style="width: 66%;"></div>
-              </div>
-            </div>
-            <div class="locked-card">
-              <div class="locked-card-top"><span># ⭐ | recenze-materiálů</span><span class="locked-tag">Zpětná vazba</span></div>
-              <div class="locked-desc">Hodnocení stávajících materiálů a hlasování o tom, jaké další nástroje přidáme.</div>
-            </div>
-          </div>
-        `
-      },
-      {
-        catId: 'cat-materialy',
-        header: 'Prohlídka dokončena • Připraveno k odemčení',
-        title: 'Krok 6 z 6: Prošel jsi celý server! Teď si můžeš odemknout VIP přístup',
-        desc: 'Klikni na tlačítko níže a přejdi k aktivaci členství za 199 Kč / měsíc.',
-        html: `
-          <div class="dc-welcome-banner" style="border-color: #16A34A;">
-            <div class="dc-welcome-kicker" style="color: #4ADE80;">✓ Prohlídka dokončena</div>
-            <h3>Všechny kanály, kalkulačky i Daňový hlídač jsou připraveny</h3>
-            <p style="margin-bottom: 16px;">Aktivací VIP členství získáš okamžitý přístup ke všem 8 studijním kanálům, 8 pomocníkům, automatickému hlídači termínů i komunitní diskuzi.</p>
-            <a href="#cenik" style="display: inline-block; background: #16A34A; color: #fff; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none;">Přejít k odemčení přístupu (199 Kč / měs.) ↓</a>
-          </div>
-        `
+        tag: 'Sekce 05',
+        lock: 'Komunita',
+        title: 'Diskuze & Networking',
+        desc: 'Sdílení zkušeností z praxe, prostor pro dotazy a zpětná vazba.',
+        glow: 'rgba(245, 158, 11, 0.26)',
+        channels: ['# ❓dotazy❓', '# 🤝networking🤝', '# 💬pokec💬', '# ⭐ | recenze-materiálů']
       }
     ];
 
-    let currentStep = 0;
+    let activeIndex = 1; // Start on Studijní materiály in center
+    const viewport = document.getElementById('carousel-viewport');
 
-    function renderStep(index) {
-      currentStep = index;
-      const step = tourSteps[index];
+    carouselItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'carousel-card';
+      card.onclick = () => {
+        if (idx !== activeIndex) {
+          activeIndex = idx;
+          renderCarousel();
+        }
+      };
+      const chHtml = item.channels.map(ch => `<li><span>${ch}</span></li>`).join('');
+      card.innerHTML = `
+        <div class="card-top-tag">
+          <span>${item.tag}</span>
+          <span class="card-lock-pill">${item.lock}</span>
+        </div>
+        <div class="card-center-visual">
+          <ul class="card-channel-list">${chHtml}</ul>
+        </div>
+        <div class="card-bottom">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+        </div>
+      `;
+      viewport.appendChild(card);
+    });
 
-      // Update header & texts
-      document.getElementById('top-step-indicator').textContent = `Průvodce serverem: Krok ${index + 1} z ${tourSteps.length}`;
-      document.getElementById('step-title').textContent = step.title;
-      document.getElementById('step-desc').textContent = step.desc;
-      document.getElementById('dc-active-header').textContent = step.header;
-      document.getElementById('dc-active-badge').textContent = `Náhled struktury • Krok ${index + 1}/${tourSteps.length}`;
-      document.getElementById('dc-stage-content').innerHTML = step.html;
+    function renderCarousel() {
+      const cards = viewport.querySelectorAll('.carousel-card');
+      const total = cards.length;
+      const activeItem = carouselItems[activeIndex];
 
-      // Update step pills
-      const pills = document.querySelectorAll('.step-pill-btn');
-      pills.forEach((pill, i) => {
-        pill.classList.remove('active', 'done');
-        if (i === index) pill.classList.add('active');
-        else if (i < index) pill.classList.add('done');
+      document.getElementById('carousel-stage').style.setProperty('--stage-glow', activeItem.glow);
+      document.getElementById('c-title').textContent = activeItem.title;
+      document.getElementById('c-subtitle').textContent = `Sekce ${activeIndex + 1} z ${total} • Klikni na boční kartu nebo sjeď níže`;
+
+      cards.forEach((card, i) => {
+        let offset = i - activeIndex;
+        if (offset > Math.floor(total / 2)) offset -= total;
+        if (offset < -Math.floor(total / 2)) offset += total;
+
+        card.classList.toggle('is-center', offset === 0);
+
+        if (offset === 0) {
+          card.style.transform = 'translateX(0px) translateZ(60px) rotateY(0deg) scale(1.04)';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(1)';
+          card.style.zIndex = '5';
+        } else if (Math.abs(offset) === 1) {
+          const dir = offset > 0 ? 1 : -1;
+          card.style.transform = `translateX(${dir * 270}px) translateZ(-60px) rotateY(${-dir * 22}deg) scale(0.86)`;
+          card.style.opacity = '0.78';
+          card.style.filter = 'brightness(0.75)';
+          card.style.zIndex = '3';
+        } else {
+          const dir = offset > 0 ? 1 : -1;
+          card.style.transform = `translateX(${dir * 470}px) translateZ(-160px) rotateY(${-dir * 34}deg) scale(0.72)`;
+          card.style.opacity = '0.38';
+          card.style.filter = 'brightness(0.55)';
+          card.style.zIndex = '1';
+        }
       });
+    }
 
-      // Highlight matching category in Discord sidebar
-      document.querySelectorAll('.dc-cat-group').forEach(cat => cat.classList.remove('highlighted'));
-      const activeCat = document.getElementById(step.catId);
-      if (activeCat) {
-        activeCat.classList.add('highlighted');
+    function moveCarousel(delta) {
+      const total = carouselItems.length;
+      activeIndex = (activeIndex + delta + total) % total;
+      renderCarousel();
+    }
+
+    renderCarousel();
+
+    // =========================================================
+    // 2. SCROLL-DRIVEN 3D STICKY INSPECTION (Reels 00:03-00:07)
+    // =========================================================
+    const inspectionSteps = [
+      {
+        kicker: 'Krok 01 / 04 • Orientace',
+        title: 'Přehledná mapa od první minuty',
+        desc: 'Po vstupu na server tě uvítá kanál #úvod a #průvodce. Systém ti automaticky přidělí roli a odemkne všechny uzamčené sekce bez čekání.',
+        tags: ['#🚀úvod🚀', '#role', '#🗺️průvodce🗺️'],
+        hotspot: 'Aktivní zóna: Úvod a role',
+        boxTitle: 'Uvítací rozcestník a přiřazení role',
+        boxText: 'Jasná pravidla a okamžitá aktivace přístupu po dokončení platby.',
+        blur: false,
+        rotY: -12,
+        rotX: 4
+      },
+      {
+        kicker: 'Krok 02 / 04 • Studijní materiály',
+        title: '8 tematických PDF průvodců bez balastu',
+        desc: 'Každé důležité téma má vlastní přehledný kanál. Samotné dokumenty jsou chráněné a zpřístupní se okamžitě po aktivaci VIP role.',
+        tags: ['#📊daňová-optimalizace', '#🏢osvč-vs-sro', '#🏷️slevy-na-dani'],
+        hotspot: 'Aktivní zóna: Studijní materiály 🔒',
+        boxTitle: 'Knihovna jednostránkových taháků a průvodců',
+        boxText: 'Konkrétní postupy a srovnání režimů jsou uzamčeny uvnitř VIP kanálů.',
+        blur: true,
+        rotY: -4,
+        rotX: -3
+      },
+      {
+        kicker: 'Krok 03 / 04 • Automatizace',
+        title: 'Daňový hlídač sleduje termíny za tebe',
+        desc: 'Náš vlastní Discord bot posílá pravidelné přehledy důležitých splatností záloh, přiznání a změn v legislativě přímo do tvého kanálu.',
+        tags: ['#🤖daňový-hlídač🤖', 'Pondělní přehledy', 'Splatnosti záloh'],
+        hotspot: 'Aktivní zóna: Boti • Daňový hlídač 🔒',
+        boxTitle: 'Automatický informační servis',
+        boxText: 'Už žádné složité dohledávání termínů na poslední chvíli.',
+        blur: true,
+        rotY: 6,
+        rotX: 4
+      },
+      {
+        kicker: 'Krok 04 / 04 • Praktické nástroje',
+        title: '8 kalkulaček a šablon pro každodenní praxi',
+        desc: 'V sekci pomocníci najdeš připravené nástroje pro mzdy, daňovou evidenci, knihu jízd, cash-flow, odpisy i generátor faktur.',
+        tags: ['#🧮mzdy-kalkulačka', '#💸cash-flow-plánovač', '#🧾generátor-faktur'],
+        hotspot: 'Aktivní zóna: Pomocníci (8 nástrojů) 🔒',
+        boxTitle: 'Hotové šablony připravené k okamžitému použití',
+        boxText: 'Všechny kalkulačky a tabulky se odemknou jedním kliknutím níže.',
+        blur: true,
+        rotY: 12,
+        rotX: -2
       }
+    ];
 
-      // Update Prev / Next buttons
-      const prevBtn = document.getElementById('btn-prev');
-      const nextBtn = document.getElementById('btn-next');
-      prevBtn.disabled = index === 0;
+    let currentInspIdx = -1;
+    const stickyWrapper = document.getElementById('inspekce');
+    const monolith = document.getElementById('dc-monolith');
 
-      if (index === tourSteps.length - 1) {
-        nextBtn.textContent = 'Přejít k platbě (199 Kč) ↓';
-        nextBtn.classList.add('finish');
-      } else {
-        nextBtn.textContent = 'Další krok →';
-        nextBtn.classList.remove('finish');
+    function handleStickyScroll() {
+      const rect = stickyWrapper.getBoundingClientRect();
+      const scrollable = rect.height - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const idx = Math.min(inspectionSteps.length - 1, Math.floor(progress * inspectionSteps.length));
+
+      // Smooth continuous 3D tilt based on scroll progress
+      const stepData = inspectionSteps[idx];
+      const wobble = Math.sin(progress * Math.PI * 4) * 3;
+      monolith.style.transform = `rotateY(${stepData.rotY + wobble}deg) rotateX(${stepData.rotX}deg)`;
+
+      // Update vertical fill bar
+      document.getElementById('v-fill').style.height = `${((idx + 1) / inspectionSteps.length) * 100}%`;
+      document.getElementById('vnum-0').textContent = `0${idx + 1}`;
+
+      if (idx !== currentInspIdx) {
+        currentInspIdx = idx;
+        document.getElementById('insp-kicker').textContent = stepData.kicker;
+        document.getElementById('insp-title').textContent = stepData.title;
+        document.getElementById('insp-desc').textContent = stepData.desc;
+        document.getElementById('insp-tags').innerHTML = stepData.tags.map(t => `<span class="c-tag">${t}</span>`).join('');
+        document.getElementById('mono-hotspot-label').textContent = stepData.hotspot;
+        document.getElementById('mono-box-title').textContent = stepData.boxTitle;
+        document.getElementById('mono-box-text').textContent = stepData.boxText;
+        document.getElementById('mono-blur-bars').style.display = stepData.blur ? 'flex' : 'none';
+
+        for (let z = 0; z < 4; z++) {
+          document.getElementById(`zone-${z}`).classList.toggle('active-zone', z === idx);
+        }
       }
     }
 
-    function goToStep(index) {
-      renderStep(index);
+    window.addEventListener('scroll', handleStickyScroll, { passive: true });
+    handleStickyScroll();
+
+    // =========================================================
+    // 3. FROSTED GLASS REVEAL EFFECT (Reels Style #2)
+    // =========================================================
+    const vault = document.getElementById('frost-vault');
+    const frostGlass = document.getElementById('frost-glass');
+
+    function updateFrostMask(clientX, clientY) {
+      const rect = vault.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      frostGlass.style.setProperty('--mx', `${x}px`);
+      frostGlass.style.setProperty('--my', `${y}px`);
     }
 
-    function prevStep() {
-      if (currentStep > 0) {
-        renderStep(currentStep - 1);
+    vault.addEventListener('mousemove', (e) => updateFrostMask(e.clientX, e.clientY));
+    vault.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) {
+        updateFrostMask(e.touches[0].clientX, e.touches[0].clientY);
       }
-    }
+    }, { passive: true });
 
-    function nextStep() {
-      if (currentStep < tourSteps.length - 1) {
-        renderStep(currentStep + 1);
-      } else {
-        document.getElementById('cenik').scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    // Modals
+    // =========================================================
+    // 4. MODALS (VOP & GDPR)
+    // =========================================================
     function openModal(id) {
       document.getElementById(id).classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -1533,15 +1520,12 @@
       }
     }
 
-    document.addEventListener('keydown', function (event) {
+    document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.active').forEach(modal => modal.classList.remove('active'));
+        document.querySelectorAll('.modal-backdrop.active').forEach(m => m.classList.remove('active'));
         document.body.style.overflow = '';
       }
     });
-
-    // Init
-    renderStep(0);
   </script>
 </body>
 </html>
