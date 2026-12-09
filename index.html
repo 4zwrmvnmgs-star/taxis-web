@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TAXis VIP | Daňový hlídač a praktická komunita pro OSVČ a s.r.o.</title>
-  <meta name="description" content="Praktická členská komunita na Discordu pro OSVČ a s.r.o. Automatický hlídač termínů, přehledné PDF taháky a šablony za 199 Kč/měsíc." />
+  <title>TAXis | Interaktivní prohlídka komunity pro OSVČ a s.r.o.</title>
+  <meta name="description" content="Projdi si interaktivní prohlídku Discord komunity TAXis pro OSVČ a majitele s.r.o. Studijní materiály, automatický Daňový hlídač a praktické šablony." />
   <style>
     :root {
       --navy: #0F294A;
-      --navy-dark: #091B32;
       --navy-light: #163863;
       --blue: #1D4ED8;
       --blue-hover: #1E40AF;
-      --blue-soft: #DBEAFE;
+      --taxis-green: #16A34A;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
       --text: #0F172A;
       --muted: #475569;
       --border: #E2E8F0;
-      --accent-soft: #EFF6FF;
-      --success: #059669;
-      --success-bg: #ECFDF5;
       --warning-bg: #FEFCE8;
       --warning-border: #FDE047;
-      --discord-bg: #1E1F22;
-      --discord-sidebar: #2B2D31;
-      --discord-chat: #313338;
-      --discord-hover: #35373C;
+      /* Discord dark palette */
+      --dc-rail: #1E1F22;
+      --dc-sidebar: #2B2D31;
+      --dc-chat: #313338;
+      --dc-card: #2B2D31;
+      --dc-hover: #35373C;
+      --dc-active: #404249;
+      --dc-text: #DBDEE1;
+      --dc-muted: #949BA4;
+      --dc-blurple: #5865F2;
     }
 
     * {
@@ -48,18 +50,18 @@
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Navigation */
+    /* Top Bar */
     header.topbar {
-      background: rgba(15, 41, 74, 0.96);
+      background: rgba(15, 41, 74, 0.97);
       backdrop-filter: blur(10px);
       color: #fff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 14px 0;
+      padding: 13px 0;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -69,13 +71,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
       font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
+      font-size: 1.18rem;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -83,37 +84,31 @@
       text-decoration: none;
     }
 
-    .brand-badge {
-      background: var(--blue);
+    .brand-logo-box {
+      width: 28px;
+      height: 28px;
+      background: var(--taxis-green);
       color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-links {
-      display: flex;
+      border-radius: 7px;
+      display: inline-flex;
       align-items: center;
-      gap: 22px;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
     }
 
-    .nav-links a.nav-item {
-      color: #CBD5E1;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
+    .top-progress-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #E2E8F0;
     }
 
-    .nav-links a.nav-item:hover {
-      color: #fff;
-    }
-
-    @media (max-width: 760px) {
-      .nav-links a.nav-item {
+    @media (max-width: 640px) {
+      .top-progress-pill {
         display: none;
       }
     }
@@ -121,12 +116,12 @@
     .nav-cta {
       background: #fff;
       color: var(--navy);
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .nav-cta:hover {
@@ -134,108 +129,567 @@
       transform: translateY(-1px);
     }
 
-    /* Hero */
+    /* Compact Intro Hero */
     .hero {
       background:
-        radial-gradient(circle at 80% 20%, rgba(29, 78, 216, 0.25), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(29, 78, 216, 0.28), transparent 45%),
         linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #fff;
-      padding: 68px 0 76px;
+      padding: 46px 0 54px;
       text-align: center;
-      position: relative;
-      overflow: hidden;
     }
 
-    .hero-pill {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #E2E8F0;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #34D399;
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 4.2vw, 2.85rem);
-      line-height: 1.18;
+      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      line-height: 1.2;
       font-weight: 800;
-      max-width: 800px;
-      margin: 0 auto 18px;
+      max-width: 780px;
+      margin: 0 auto 14px;
       letter-spacing: -0.02em;
     }
 
     .hero p {
-      font-size: 1.1rem;
+      font-size: 1.04rem;
       color: #CBD5E1;
-      max-width: 660px;
-      margin: 0 auto 32px;
+      max-width: 650px;
+      margin: 0 auto 24px;
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn-primary {
-      display: inline-block;
+    .btn-start-tour {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--blue);
       color: #fff;
       font-weight: 700;
-      font-size: 1.02rem;
-      padding: 15px 30px;
+      font-size: 1rem;
+      padding: 14px 28px;
       border-radius: 10px;
       text-decoration: none;
-      box-shadow: 0 10px 25px rgba(29, 78, 216, 0.35);
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.35);
       transition: background 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-primary:hover {
+    .btn-start-tour:hover {
       background: var(--blue-hover);
       transform: translateY(-2px);
     }
 
-    .btn-secondary {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    /* Interactive Tutorial Section */
+    .tour-section {
+      padding: 44px 0 64px;
+    }
+
+    /* Stepper Bar */
+    .tour-controller {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .step-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-pill-btn {
+      background: #F1F5F9;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .step-pill-btn:hover {
+      background: #E2E8F0;
+      color: var(--navy);
+    }
+
+    .step-pill-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .step-pill-btn.done {
+      background: #EFF6FF;
+      color: var(--blue);
+      border-color: #BFDBFE;
+    }
+
+    .controller-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .controller-info h2 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .controller-info p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .controller-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-step {
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .btn-prev {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .btn-prev:hover:not(:disabled) {
+      background: #F1F5F9;
+    }
+
+    .btn-prev:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-next {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-next:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-next.finish {
+      background: var(--taxis-green);
+      border-color: var(--taxis-green);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    /* Authentic Discord Replica */
+    .discord-app {
+      background: var(--dc-rail);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #3F4147;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.22);
+      display: grid;
+      grid-template-columns: 64px 255px 1fr 210px;
+      min-height: 540px;
+      color: var(--dc-text);
+    }
+
+    @media (max-width: 980px) {
+      .discord-app {
+        grid-template-columns: 245px 1fr;
+      }
+      .dc-server-rail, .dc-members {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .discord-app {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Server Rail */
+    .dc-server-rail {
+      background: var(--dc-rail);
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      border-right: 1px solid #18191C;
+    }
+
+    .rail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #313338;
+      color: #949BA4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .rail-icon.active-srv {
+      border-radius: 14px;
+      background: var(--taxis-green);
+      color: #fff;
+      font-size: 1.25rem;
+      position: relative;
+    }
+
+    .rail-icon.active-srv::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      width: 4px;
+      height: 32px;
+      background: #fff;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .rail-sep {
+      width: 28px;
+      height: 2px;
+      background: #35373C;
+      border-radius: 2px;
+    }
+
+    /* Channel Sidebar */
+    .dc-sidebar {
+      background: var(--dc-sidebar);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid #232428;
+      max-height: 580px;
+      overflow-y: auto;
+    }
+
+    .dc-srv-title {
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #fff;
+      border-bottom: 1px solid #1F2023;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--dc-sidebar);
+      z-index: 2;
+    }
+
+    .dc-channels-scroll {
+      padding: 10px 8px;
+    }
+
+    .dc-cat-group {
+      margin-bottom: 12px;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .dc-cat-group.highlighted {
+      background: rgba(88, 101, 242, 0.14);
+      border-color: rgba(88, 101, 242, 0.55);
+      box-shadow: 0 0 0 1px rgba(88, 101, 242, 0.25);
+    }
+
+    .dc-cat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--dc-muted);
+      padding: 2px 6px 5px;
+      letter-spacing: 0.03em;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .dc-cat-group.highlighted .dc-cat-label {
+      color: #A5B4FC;
+    }
+
+    .dc-ch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--dc-muted);
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 2px;
+    }
+
+    .dc-ch:hover {
+      background: var(--dc-hover);
+      color: var(--dc-text);
+    }
+
+    .dc-ch.active-ch {
+      background: var(--dc-active);
       color: #fff;
       font-weight: 600;
-      font-size: 1.02rem;
-      padding: 15px 26px;
+    }
+
+    .lock-mini {
+      font-size: 0.72rem;
+      opacity: 0.75;
+    }
+
+    /* Main Chat Area */
+    .dc-chat {
+      background: var(--dc-chat);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dc-chat-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid #232428;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dc-chat-header-title {
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .dc-tour-badge {
+      background: var(--dc-blurple);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .dc-chat-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .dc-welcome-banner {
+      background: linear-gradient(135deg, #23252A 0%, #1E293B 100%);
+      border: 1px solid #3F4147;
       border-radius: 10px;
-      text-decoration: none;
-      transition: background 0.15s ease, transform 0.15s ease;
+      padding: 18px 20px;
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-2px);
+    .dc-welcome-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #F87171;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
-    .hero-subnote {
-      margin-top: 18px;
-      font-size: 0.85rem;
-      color: #94A3B8;
+    .dc-welcome-banner h3 {
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
     }
 
-    /* Sections */
-    section {
+    .dc-welcome-banner p {
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    /* Locked / Non-spoiler preview cards */
+    .spoiler-shield-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .locked-card {
+      background: #26282C;
+      border: 1px solid #3B3E45;
+      border-radius: 8px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .locked-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #fff;
+    }
+
+    .locked-tag {
+      background: rgba(245, 158, 11, 0.16);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .locked-desc {
+      font-size: 0.82rem;
+      color: #B5BAC1;
+      margin-bottom: 10px;
+    }
+
+    /* Blurred mock content lines so zero real content leaks */
+    .blurred-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      filter: blur(4px);
+      user-select: none;
+      opacity: 0.55;
+    }
+
+    .b-line {
+      height: 9px;
+      background: #6D727E;
+      border-radius: 4px;
+    }
+
+    .dc-input-mock {
+      background: #383A40;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #80848E;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Right Member Sidebar */
+    .dc-members {
+      background: var(--dc-sidebar);
+      padding: 16px 12px;
+      border-left: 1px solid #232428;
+    }
+
+    .dc-mem-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--dc-muted);
+      margin-bottom: 8px;
+      margin-top: 12px;
+    }
+
+    .dc-mem-cat:first-child {
+      margin-top: 0;
+    }
+
+    .dc-member {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--dc-text);
+    }
+
+    .mem-av {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .mem-av::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 9px;
+      height: 9px;
+      background: #23A55A;
+      border: 2px solid var(--dc-sidebar);
+      border-radius: 50%;
+    }
+
+    .app-pill {
+      background: var(--dc-blurple);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    /* Final Payment / Unlock Section */
+    .checkout-section {
+      background: #F1F5F9;
       padding: 68px 0;
+      border-top: 1px solid var(--border);
     }
 
     .section-tag {
@@ -250,537 +704,21 @@
     }
 
     .section-title {
-      font-size: clamp(1.55rem, 3vw, 1.95rem);
+      font-size: clamp(1.6rem, 3vw, 2rem);
       font-weight: 800;
       color: var(--navy);
       text-align: center;
       margin-bottom: 10px;
-      letter-spacing: -0.01em;
     }
 
     .section-subtitle {
       text-align: center;
       color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto 42px;
+      max-width: 620px;
+      margin: 0 auto 38px;
       font-size: 1rem;
     }
 
-    /* Interactive Discord Preview */
-    .discord-window {
-      background: var(--discord-bg);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
-      border: 1px solid #3F4147;
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      min-height: 410px;
-      color: #DBDEE1;
-    }
-
-    @media (max-width: 760px) {
-      .discord-window {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .discord-sidebar {
-      background: var(--discord-sidebar);
-      padding: 16px 12px;
-      border-right: 1px solid #1E1F22;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .discord-server-header {
-      font-weight: 800;
-      color: #fff;
-      font-size: 0.98rem;
-      padding: 4px 8px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .discord-server-header span {
-      font-size: 0.7rem;
-      background: var(--blue);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .discord-cat {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #949BA4;
-      padding: 0 8px 6px;
-      letter-spacing: 0.04em;
-    }
-
-    .channel-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: #949BA4;
-      padding: 9px 10px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-      font-family: inherit;
-      transition: background 0.12s ease, color 0.12s ease;
-    }
-
-    .channel-btn:hover {
-      background: var(--discord-hover);
-      color: #DBDEE1;
-    }
-
-    .channel-btn.active {
-      background: #404249;
-      color: #fff;
-    }
-
-    .discord-user-bar {
-      margin-top: 18px;
-      padding: 10px;
-      background: #232428;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      color: #949BA4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .role-pill {
-      background: rgba(29, 78, 216, 0.35);
-      border: 1px solid #3B82F6;
-      color: #93C5FD;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .discord-main {
-      background: var(--discord-chat);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .discord-topbar {
-      padding: 14px 20px;
-      border-bottom: 1px solid #26272B;
-      font-weight: 700;
-      color: #fff;
-      font-size: 0.96rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .discord-topbar span.topic {
-      font-weight: 400;
-      font-size: 0.82rem;
-      color: #949BA4;
-    }
-
-    @media (max-width: 600px) {
-      .discord-topbar span.topic {
-        display: none;
-      }
-    }
-
-    .discord-messages {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .msg-row {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .msg-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--navy);
-      border: 2px solid #3B82F6;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .msg-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .msg-author {
-      font-weight: 700;
-      color: #fff;
-      font-size: 0.94rem;
-    }
-
-    .bot-tag {
-      background: #5865F2;
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .msg-time {
-      font-size: 0.74rem;
-      color: #949BA4;
-    }
-
-    .msg-embed {
-      background: #2B2D31;
-      border-left: 4px solid #3B82F6;
-      border-radius: 6px;
-      padding: 14px 16px;
-      margin-top: 8px;
-      max-width: 580px;
-    }
-
-    .msg-embed h4 {
-      color: #fff;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-
-    .msg-embed p, .msg-embed li {
-      font-size: 0.87rem;
-      color: #DBDEE1;
-      line-height: 1.5;
-    }
-
-    .msg-embed ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    /* Interactive Tax Regime Calculator */
-    .calc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    @media (max-width: 820px) {
-      .calc-card {
-        grid-template-columns: 1fr;
-        padding: 24px;
-      }
-    }
-
-    .calc-group {
-      margin-bottom: 22px;
-    }
-
-    .calc-label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-    }
-
-    .calc-label-row label {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 0.95rem;
-    }
-
-    .calc-value-badge {
-      background: var(--accent-soft);
-      color: var(--blue);
-      font-weight: 800;
-      font-size: 1.1rem;
-      padding: 4px 12px;
-      border-radius: 8px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--blue);
-      cursor: pointer;
-      height: 6px;
-    }
-
-    .range-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .pill-selector {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pill-selector.two-col {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .seg-btn {
-      background: #F1F5F9;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 8px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-
-    .seg-btn:hover {
-      border-color: var(--blue);
-    }
-
-    .seg-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .calc-results {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .res-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .res-box.winner {
-      border-color: var(--success);
-      background: var(--success-bg);
-    }
-
-    .res-title {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 0.95rem;
-    }
-
-    .res-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .res-amount {
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-
-    .calc-verdict {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--navy);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .calc-note {
-      margin-top: 10px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    /* Interactive PDF Library Previewer */
-    .pdf-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .pdf-tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-
-    .pdf-tab:hover {
-      border-color: var(--blue);
-    }
-
-    .pdf-tab.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .pdf-preview-sheet {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .pdf-sheet-head {
-      background: var(--navy);
-      color: #fff;
-      padding: 22px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .pdf-sheet-head h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .pdf-sheet-badge {
-      background: rgba(255, 255, 255, 0.15);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .pdf-sheet-body {
-      padding: 26px 28px;
-    }
-
-    .pdf-sheet-body ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .pdf-sheet-body li {
-      padding-left: 26px;
-      position: relative;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .pdf-sheet-body li::before {
-      content: "▪";
-      position: absolute;
-      left: 4px;
-      color: var(--blue);
-      font-weight: 900;
-    }
-
-    /* Fit comparison */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    .fit-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-    }
-
-    .fit-box h3 {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-      color: var(--navy);
-    }
-
-    .fit-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .fit-list li {
-      padding-left: 26px;
-      position: relative;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .fit-list.yes li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--success);
-      font-weight: 800;
-    }
-
-    .fit-list.no li::before {
-      content: "✕";
-      position: absolute;
-      left: 0;
-      color: #DC2626;
-      font-weight: 800;
-    }
-
-    /* Pricing */
     .pricing-wrapper {
       max-width: 520px;
       margin: 0 auto;
@@ -788,7 +726,7 @@
       border: 2px solid var(--navy);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 30px rgba(15, 41, 74, 0.08);
+      box-shadow: 0 14px 34px rgba(15, 41, 74, 0.1);
     }
 
     .pricing-header {
@@ -830,21 +768,21 @@
       margin-bottom: 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .pricing-list li {
       padding-left: 26px;
       position: relative;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .pricing-list li::before {
       content: "✓";
       position: absolute;
       left: 0;
-      color: var(--blue);
-      font-weight: 800;
+      color: var(--taxis-green);
+      font-weight: 900;
     }
 
     .pricing-btn {
@@ -880,6 +818,10 @@
     }
 
     /* FAQ */
+    .faq-section {
+      padding: 60px 0;
+    }
+
     .faq-list {
       max-width: 760px;
       margin: 0 auto;
@@ -1037,18 +979,6 @@
     .modal-card ul {
       padding-left: 20px;
     }
-
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
   </style>
 </head>
 <body>
@@ -1057,211 +987,179 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#" class="brand">
-        TAXis <span class="brand-badge">VIP Komunita</span>
+        <span class="brand-logo-box">$</span> TAXis
       </a>
-      <nav class="nav-links">
-        <a href="#nahled" class="nav-item">Náhled Discordu</a>
-        <a href="#kalkulacka" class="nav-item">Mini-kalkulačka</a>
-        <a href="#tahaky" class="nav-item">PDF taháky</a>
-        <a href="#cenik" class="nav-cta">Vstoupit za 199 Kč</a>
-      </nav>
+      <div class="top-progress-pill" id="top-step-indicator">Průvodce serverem: Krok 1 z 6</div>
+      <a href="#cenik" class="nav-cta">Odemknout VIP • 199 Kč</a>
     </div>
   </header>
 
-  <!-- Hlavní sekce -->
+  <!-- Úvodní sekce -->
   <section class="hero">
     <div class="container">
-      <div class="hero-pill">
-        <span class="pulse-dot"></span> Praktický informační servis pro OSVČ a s.r.o.
-      </div>
-      <h1>Přestaň ztrácet čas googlením daní a hlídáním termínů</h1>
+      <div class="hero-badge">Interaktivní prohlídka komunity TAXis</div>
+      <h1>Projdi si náš Discord server krok za krokem ještě před vstupem</h1>
       <p>
-        Uzavřená členská komunita na Discordu pro začínající i pokročilé podnikatele. Získej automatického Daňového hlídače, jednostránkové PDF taháky, kalkulačky a přehledný systém.
+        Žádné kupování zajíce v pytli. Klikni na průvodce níže a podívej se, jak je komunita TAXis poskládaná, jaké sekce v ní najdeš a jak funguje automatický hlídač termínů.
       </p>
-      <div class="hero-actions">
-        <a href="#cenik" class="btn-primary">Vstoupit do VIP sekce za 199 Kč / měsíc</a>
-        <a href="#nahled" class="btn-secondary">Prokliknout ukázku serveru</a>
-      </div>
-      <div class="hero-subnote">Okamžité přidělení role na Discordu po zaplacení • Zrušíš kdykoliv jedním kliknutím</div>
+      <a href="#pruvodce" class="btn-start-tour">Spustit interaktivní prohlídku ↓</a>
     </div>
   </section>
 
-  <!-- Interaktivní náhled Discordu -->
-  <section id="nahled" class="reveal">
+  <!-- Interaktivní tutorial Discordem -->
+  <section id="pruvodce" class="tour-section">
     <div class="container">
-      <span class="section-tag">Interaktivní ukázka</span>
-      <h2 class="section-title">Nahlédni přímo do VIP sekce na Discordu</h2>
-      <p class="section-subtitle">Klikni na jednotlivé kanály v levém menu a podívej se, jak vypadá pondělní hlášení bota nebo sdílení taháků uvnitř.</p>
 
-      <div class="discord-window">
-        <div class="discord-sidebar">
+      <!-- Ovládací panel průvodce -->
+      <div class="tour-controller">
+        <div class="step-pills" id="step-pills">
+          <button type="button" class="step-pill-btn active" onclick="goToStep(0)">1. Start &amp; Orientace</button>
+          <button type="button" class="step-pill-btn" onclick="goToStep(1)">2. Studijní materiály</button>
+          <button type="button" class="step-pill-btn" onclick="goToStep(2)">3. Daňový hlídač (Bot)</button>
+          <button type="button" class="step-pill-btn" onclick="goToStep(3)">4. Kalkulačky &amp; Pomocníci</button>
+          <button type="button" class="step-pill-btn" onclick="goToStep(4)">5. Komunita &amp; Dotazy</button>
+          <button type="button" class="step-pill-btn" onclick="goToStep(5)">6. Odemčení přístupu</button>
+        </div>
+
+        <div class="controller-main">
+          <div class="controller-info">
+            <h2 id="step-title">Krok 1 z 6: Vítejte v komunitě TAXis a rychlá orientace</h2>
+            <p id="step-desc">Po vstupu na server tě přivítá přehledný rozcestník, pravidla a automatické přiřazení role.</p>
+          </div>
+          <div class="controller-nav">
+            <button type="button" class="btn-step btn-prev" id="btn-prev" onclick="prevStep()" disabled>← Zpět</button>
+            <button type="button" class="btn-step btn-next" id="btn-next" onclick="nextStep()">Další krok →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autentický náhled rozhraní Discordu TAXis -->
+      <div class="discord-app">
+        <!-- Lišta serverů vlevo -->
+        <div class="dc-server-rail">
+          <div class="rail-icon active-srv" title="TAXis">$</div>
+          <div class="rail-sep"></div>
+          <div class="rail-icon" title="Další servery">OSVČ</div>
+          <div class="rail-icon" title="Další servery">s.r.o</div>
+        </div>
+
+        <!-- Levý panel s kategoriemi a kanály dle reálného serveru -->
+        <div class="dc-sidebar">
           <div>
-            <div class="discord-server-header">
-              TAXis • Podnikání & Daně <span>VIP</span>
+            <div class="dc-srv-title">
+              <span>TAXis</span>
+              <span style="font-size: 0.72rem; color: #949BA4;">Komunita</span>
             </div>
-            <div class="discord-cat">VIP Sekce (Po aktivaci)</div>
-            <button type="button" class="channel-btn active" onclick="switchChannel('hlidac', this)">
-              # daňový-hlídač
-            </button>
-            <button type="button" class="channel-btn" onclick="switchChannel('tahaky', this)">
-              # pdf-taháky
-            </button>
-            <button type="button" class="channel-btn" onclick="switchChannel('sablony', this)">
-              # šablony-a-kalkulačky
-            </button>
-            <button type="button" class="channel-btn" onclick="switchChannel('komunita', this)">
-              # vip-diskuze
-            </button>
-          </div>
 
-          <div class="discord-user-bar">
-            <span>Tvůj účet</span>
-            <span class="role-pill">@VIP Člen</span>
-          </div>
-        </div>
+            <div class="dc-channels-scroll">
+              <!-- Krok 1: Úvod & Informace -->
+              <div class="dc-cat-group highlighted" id="cat-uvod" onclick="goToStep(0)">
+                <div class="dc-cat-label"><span>úvod &amp; informace</span><span>Krok 1</span></div>
+                <button type="button" class="dc-ch active-ch"><span># 🚀úvod🚀</span></button>
+                <button type="button" class="dc-ch"><span># role</span></button>
+                <button type="button" class="dc-ch"><span># 📋pravidla-info📋</span></button>
+                <button type="button" class="dc-ch"><span># 🗺️průvodce🗺️</span></button>
+                <button type="button" class="dc-ch"><span># 👋představte-se👋</span></button>
+              </div>
 
-        <div class="discord-main">
-          <div class="discord-topbar">
-            <span id="dc-channel-title"># daňový-hlídač</span>
-            <span class="topic" id="dc-channel-topic">Automatický pondělní přehled povinností a termínů</span>
-          </div>
-          <div class="discord-messages" id="dc-messages">
-            <!-- Dynamicky plněno přes JS -->
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+              <!-- Krok 2: Studijní materiály -->
+              <div class="dc-cat-group" id="cat-materialy" onclick="goToStep(1)">
+                <div class="dc-cat-label"><span>studijní materiály</span><span>Krok 2</span></div>
+                <button type="button" class="dc-ch"><span># 📘jak-začít📘</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 📊daňová-optimalizace📊</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 📈daňová-optimalizace-2📊</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 🧾hraniční-výdaje🧾</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 💼účetnictví-vs-evidence💼</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 🏢osvč-vs-sro🏢</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 💰dip-penzijko💰</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 🏷️slevy-na-dani🏷️</span><span class="lock-mini">🔒</span></button>
+              </div>
 
-  <!-- Živá mini-kalkulačka 2026 -->
-  <section id="kalkulacka" style="background: #F1F5F9;" class="reveal">
-    <div class="container">
-      <span class="section-tag">Vyzkoušej si nástroj</span>
-      <h2 class="section-title">Rychlé srovnání 2026: Paušální daň vs. Výdajový paušál</h2>
-      <p class="section-subtitle">Posuň své roční příjmy a zjisti orientační rozdíl v celkových odvodech za rok 2026. Detailní kalkulačku včetně slev na děti či manžela najdeš uvnitř VIP sekce.</p>
+              <!-- Krok 3: Boti -->
+              <div class="dc-cat-group" id="cat-boti" onclick="goToStep(2)">
+                <div class="dc-cat-label"><span>boti</span><span>Krok 3</span></div>
+                <button type="button" class="dc-ch"><span># 🤖daňový-hlídač🤖</span><span class="lock-mini">🔒</span></button>
+              </div>
 
-      <div class="calc-card">
-        <div>
-          <div class="calc-group">
-            <div class="calc-label-row">
-              <label for="incomeRange">Roční příjmy z podnikání</label>
-              <span class="calc-value-badge" id="incomeDisplay">950 000 Kč</span>
-            </div>
-            <input type="range" id="incomeRange" min="300000" max="2000000" step="50000" value="950000" oninput="updateCalculator()" />
-            <div class="range-ticks">
-              <span>300 tis. Kč</span>
-              <span>1 mil. Kč</span>
-              <span>1,5 mil. Kč</span>
-              <span>2 mil. Kč</span>
-            </div>
-          </div>
+              <!-- Krok 4: Pomocníci -->
+              <div class="dc-cat-group" id="cat-pomocnici" onclick="goToStep(3)">
+                <div class="dc-cat-label"><span>pomocníci</span><span>Krok 4</span></div>
+                <button type="button" class="dc-ch"><span># 🧮mzdy-kalkulačka🧮</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 📝daňová-evidence📝</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 📑tabulka-faktur📑</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 🚗kniha-jízd🚗</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 💸cash-flow-plánovač💸</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># ⏱️hodinová-sazba-kalkulačka⏱️</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 🏠majetková-evidence-a-odpisy🏠</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 🧾generátor-faktur🧾</span><span class="lock-mini">🔒</span></button>
+              </div>
 
-          <div class="calc-group">
-            <div class="calc-label-row">
-              <label>Výše výdajového paušálu dle činnosti</label>
-            </div>
-            <div class="pill-selector">
-              <button type="button" class="seg-btn active" data-rate="60" onclick="setRate(60, this)">60 % (Volná živnost)</button>
-              <button type="button" class="seg-btn" data-rate="80" onclick="setRate(80, this)">80 % (Řemeslná)</button>
-              <button type="button" class="seg-btn" data-rate="40" onclick="setRate(40, this)">40 % (Svobodná)</button>
-            </div>
-          </div>
-
-          <div class="calc-group" style="margin-bottom: 0;">
-            <div class="calc-label-row">
-              <label>Typ činnosti OSVČ</label>
-            </div>
-            <div class="pill-selector two-col">
-              <button type="button" class="seg-btn active" onclick="setMainActivity(true, this)">Hlavní činnost</button>
-              <button type="button" class="seg-btn" onclick="setMainActivity(false, this)">Vedlejší činnost</button>
+              <!-- Krok 5: Komunita a zpětná vazba -->
+              <div class="dc-cat-group" id="cat-komunita" onclick="goToStep(4)">
+                <div class="dc-cat-label"><span>diskuze &amp; zpětná vazba</span><span>Krok 5</span></div>
+                <button type="button" class="dc-ch"><span># ❓dotazy❓</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 🤝networking🤝</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 💬pokec💬</span><span class="lock-mini">🔒</span></button>
+                <button type="button" class="dc-ch"><span># 💡 | zpětná-vazba-server</span></button>
+                <button type="button" class="dc-ch"><span># ⭐ | recenze-materiálů</span></button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="calc-results">
-          <div class="res-box" id="box-pausalni">
-            <div>
-              <div class="res-title">Paušální daň 2026 (<span id="band-label">1. pásmo</span>)</div>
-              <div class="res-sub" id="band-monthly">9 984 Kč / měs. • bez přiznání a přehledů</div>
-            </div>
-            <div class="res-amount" id="res-pausalni-yr">119 808 Kč</div>
+        <!-- Prostřední okno s obsahem daného kroku (bez prozrazení placeného obsahu) -->
+        <div class="dc-chat">
+          <div class="dc-chat-header">
+            <span class="dc-chat-header-title" id="dc-active-header"># 🚀úvod🚀</span>
+            <span class="dc-tour-badge" id="dc-active-badge">Náhled struktury • Krok 1/6</span>
           </div>
 
-          <div class="res-box" id="box-vydajovy">
-            <div>
-              <div class="res-title">Výdajový paušál (<span id="rate-label">60 %</span>)</div>
-              <div class="res-sub">Daň z příjmů + sociální + zdravotní</div>
+          <div class="dc-chat-body">
+            <div id="dc-stage-content">
+              <!-- Dynamicky měněno přes JS -->
             </div>
-            <div class="res-amount" id="res-vydajovy-yr">134 472 Kč</div>
+
+            <div class="dc-input-mock">
+              <span id="dc-input-placeholder">Prohlížíš si interaktivní ukázku serveru TAXis...</span>
+              <span style="font-size: 0.75rem; color: #949BA4;">Obsah chráněn 🔒</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pravý panel členů dle reálného serveru -->
+        <div class="dc-members">
+          <div class="dc-mem-cat">Online — 3</div>
+          <div class="dc-member">
+            <div class="mem-av" style="background: #5865F2;">BP</div>
+            <span>bot py 1 <span class="app-pill">APP</span></span>
+          </div>
+          <div class="dc-member">
+            <div class="mem-av" style="background: #0284C7;">CB</div>
+            <span>Carl-bot <span class="app-pill">APP</span></span>
+          </div>
+          <div class="dc-member">
+            <div class="mem-av" style="background: #16A34A;">SS</div>
+            <span>samspilka 👑</span>
           </div>
 
-          <div class="calc-verdict" id="calc-verdict">
-            Při těchto příjmech vychází paušální daň výhodněji o 14 664 Kč ročně.
-          </div>
-          <div class="calc-note">
-            Orientační výpočet pro rok 2026 (po základní slevě na poplatníka 30 840 Kč, bez dalších slev na děti/manžela).
+          <div class="dc-mem-cat">Role na serveru</div>
+          <div class="dc-member" style="color: #93C5FD; font-weight: 600;">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #3B82F6; display: inline-block;"></span>
+            <span>@VIP Člen TAXis</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interaktivní knihovna PDF taháků -->
-  <section id="tahaky" class="reveal">
+  <!-- Závěrečný krok: Platba a odemčení VIP přístupu -->
+  <section id="cenik" class="checkout-section">
     <div class="container">
-      <span class="section-tag">Knihovna materiálů</span>
-      <h2 class="section-title">Co najdeš v našich PDF tahácích</h2>
-      <p class="section-subtitle">Přepni si jednotlivé taháky a podívej se na konkrétní body, které v nich máš přehledně zpracované na jedné stránce.</p>
-
-      <div class="pdf-tabs">
-        <button type="button" class="pdf-tab active" onclick="selectPdf(0, this)">1. Daňové optimalizace</button>
-        <button type="button" class="pdf-tab" onclick="selectPdf(1, this)">2. Šedá zóna účtenek</button>
-        <button type="button" class="pdf-tab" onclick="selectPdf(2, this)">3. Zlomové body režimů</button>
-        <button type="button" class="pdf-tab" onclick="selectPdf(3, this)">4. Slevy na dani (2026/2027)</button>
-        <button type="button" class="pdf-tab" onclick="selectPdf(4, this)">5. Odpočty od základu daně</button>
-      </div>
-
-      <div class="pdf-preview-sheet" id="pdf-sheet">
-        <!-- Dynamicky plněno přes JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Pro koho to je / není -->
-  <section style="background: #F1F5F9;" class="reveal">
-    <div class="container">
-      <h2 class="section-title">Je tato komunita pro tebe?</h2>
-      <p class="section-subtitle">Férově na rovinu: co od členství čekat a co naopak neposkytujeme.</p>
-
-      <div class="grid-2">
-        <div class="fit-box">
-          <h3>Komunita je pro tebe, pokud:</h3>
-          <ul class="fit-list yes">
-            <li>Začínáš podnikat nebo už podnikáš jako OSVČ či s.r.o.</li>
-            <li>Chceš mít automaticky hlídané daňové a odvodové termíny.</li>
-            <li>Hledáš srozumitelné taháky, tabulky a orientaci v pravidlech (paušální daň, DPH, výdaje, slevy).</li>
-            <li>Chceš sdílet zkušenosti s dalšími podnikateli na jednom místě.</li>
-          </ul>
-        </div>
-
-        <div class="fit-box">
-          <h3>Komunita není pro tebe, pokud:</h3>
-          <ul class="fit-list no">
-            <li>Hledáš individuální daňové poradenství na míru od daňového poradce.</li>
-            <li>Potřebuješ zpracovat účetnictví nebo daňové přiznání na klíč.</li>
-            <li>Hledáš návody na obcházení zákona nebo nelegální krácení daní.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ceník -->
-  <section id="cenik" class="reveal">
-    <div class="container">
-      <span class="section-tag">Členství</span>
-      <h2 class="section-title">Jednoduché členství bez závazků</h2>
-      <p class="section-subtitle">Jeden tarif, okamžitý přístup ke všem materiálům i automatickému botovi.</p>
+      <span class="section-tag">Závěr prohlídky • Odemčení přístupu</span>
+      <h2 class="section-title">Chceš odemknout všechny kanály a nástroje?</h2>
+      <p class="section-subtitle">
+        Po dokončení platby ti systém automaticky přiřadí VIP roli na Discordu a okamžitě se ti odemknou všechny studijní materiály, kalkulačky i Daňový hlídač.
+      </p>
 
       <div class="pricing-wrapper">
         <div class="pricing-header">
@@ -1271,35 +1169,35 @@
         </div>
         <div class="pricing-body">
           <ul class="pricing-list">
-            <li>Pravidelná pondělní upozornění od Daňového hlídače</li>
-            <li>Kompletní knihovna všech PDF taháků a aktualizací</li>
-            <li>Přístup k Excel šablonám a kalkulačkám</li>
-            <li>Přístup do uzavřených VIP kanálů na Discordu</li>
+            <li>Odemčení všech 8 kanálů v sekci <strong>studijní materiály</strong></li>
+            <li>Přístup ke všem 8 nástrojům v sekci <strong>pomocníci</strong> (kalkulačky a tabulky)</li>
+            <li>Automatický <strong>Daňový hlídač</strong> s pravidelným přehledem termínů</li>
+            <li>Přístup do komunitních kanálů <strong>#dotazy</strong> a <strong>#networking</strong></li>
             <li>Možnost nákupu na IČO (automatická faktura z ARESu)</li>
             <li>Zrušení předplatného kdykoliv jedním kliknutím</li>
           </ul>
 
           <!-- Až vytvoříš produkt v SimpleShopu, nahraď #SIMPLESHOP_ODKAZ přímým odkazem na prodejní formulář -->
-          <a href="#SIMPLESHOP_ODKAZ" class="pricing-btn">Vstoupit do VIP sekce (199 Kč / měs.)</a>
+          <a href="#SIMPLESHOP_ODKAZ" class="pricing-btn">Odemknout VIP přístup (199 Kč / měs.)</a>
         </div>
       </div>
 
       <div class="disclaimer-box">
-        <strong>Důležité upozornění:</strong> Provozovatel není registrovaným daňovým poradcem ani advokátem. Veškeré materiály, šablony, příspěvky i upozornění bota mají výhradně obecný vzdělávací a informativní charakter a nenahrazují individuální daňové či právní poradenství.
+        <strong>Důležité upozornění:</strong> Provozovatel není registrovaným daňovým poradcem ani advokátem. Veškeré materiály, šablony, kalkulačky, příspěvky i upozornění bota mají výhradně obecný vzdělávací a informativní charakter a nenahrazují individuální daňové či právní poradenství.
       </div>
     </div>
   </section>
 
   <!-- Časté dotazy -->
-  <section style="background: #F1F5F9;" class="reveal">
+  <section class="faq-section">
     <div class="container">
       <h2 class="section-title">Časté dotazy</h2>
       <p class="section-subtitle">Vše, co potřebuješ vědět před vstupem.</p>
 
       <div class="faq-list">
         <details>
-          <summary>Jak rychle po zaplacení získám přístup na Discord?</summary>
-          <p>Ihned po úspěšném provedení platby kartou ti náš systém automaticky přiřadí VIP roli na Discord serveru. Během několika minut uvidíš všechny zamčené kanály s taháky, tabulkami i hlídačem termínů.</p>
+          <summary>Jak rychle po zaplacení se mi zamčené kanály odemknou?</summary>
+          <p>Ihned po úspěšném provedení platby kartou ti systém automaticky přiřadí VIP roli na Discord serveru TAXis. Během několika minut se ti zpřístupní všechny sekce z prohlídky výše.</p>
         </details>
 
         <details>
@@ -1320,7 +1218,7 @@
     </div>
   </section>
 
-  <!-- Patička -->
+  <!-- Patička s povinnými údaji -->
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -1403,278 +1301,222 @@
   </div>
 
   <script>
-    // 1. Interaktivní Discord přepínač kanálů
-    const discordChannels = {
-      hlidac: {
-        title: '# daňový-hlídač',
-        topic: 'Automatický pondělní přehled povinností a termínů',
+    const tourSteps = [
+      {
+        catId: 'cat-uvod',
+        header: '# 🚀úvod🚀 • Rozcestník komunity',
+        title: 'Krok 1 z 6: Vítejte v komunitě TAXis a rychlá orientace',
+        desc: 'Po vstupu na server tě přivítá přehledný rozcestník, pravidla a automatické přiřazení role.',
         html: `
-          <div class="msg-row">
-            <div class="msg-avatar">DH</div>
-            <div>
-              <div class="msg-header">
-                <span class="msg-author">Daňový hlídač</span>
-                <span class="bot-tag">BOT</span>
-                <span class="msg-time">Pondělí v 08:00</span>
+          <div class="dc-welcome-banner">
+            <div class="dc-welcome-kicker">▼ Oficiální komunita ▼</div>
+            <h3>🚀 VÍTEJTE V KOMUNITĚ TAXis 🚀</h3>
+            <p>Komplexní zázemí pro OSVČ a majitele s.r.o. Většina podnikatelů platí na daních více, než musí – často jen proto, že nemají čas sledovat neustále se měnící legislativu.</p>
+          </div>
+          <div class="spoiler-shield-grid">
+            <div class="locked-card">
+              <div class="locked-card-top"><span># role</span><span class="locked-tag">Automaticky</span></div>
+              <div class="locked-desc">Hned po zaplacení ti náš systém přiřadí roli <strong>@VIP Člen</strong> a odemkne všechny uzamčené sekce serveru.</div>
+            </div>
+            <div class="locked-card">
+              <div class="locked-card-top"><span># 🗺️průvodce🗺️</span><span class="locked-tag">Přehled</span></div>
+              <div class="locked-desc">Jasná mapa všech kanálů, abys během pár sekund našel přesně to, co zrovna řešíš.</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        catId: 'cat-materialy',
+        header: 'Kategorie: studijní materiály (8 kanálů)',
+        title: 'Krok 2 z 6: Studijní materiály rozdělené podle témat',
+        desc: 'Každé klíčové téma má vlastní kanál se strukturovaným PDF návodem. Konkrétní obsah je zde skrytý.',
+        html: `
+          <div class="dc-welcome-banner">
+            <div class="dc-welcome-kicker">📚 Knihovna ověřených postupů</div>
+            <h3>8 samostatných kanálů od základů až po pokročilá témata</h3>
+            <p>Místo hledání v nepřehledných vláknech máš každé téma v samostatném kanálu (#jak-začít, #daňová-optimalizace, #hraniční-výdaje, #osvč-vs-sro, #dip-penzijko, #slevy-na-dani).</p>
+          </div>
+          <div class="spoiler-shield-grid">
+            <div class="locked-card">
+              <div class="locked-card-top"><span>📄 PDF Průvodci</span><span class="locked-tag">🔒 VIP Obsah</span></div>
+              <div class="locked-desc">Kompletní návody a jednostránkové taháky připravené ke stažení.</div>
+              <div class="blurred-lines">
+                <div class="b-line" style="width: 92%;"></div>
+                <div class="b-line" style="width: 78%;"></div>
+                <div class="b-line" style="width: 85%;"></div>
               </div>
-              <div style="font-size: 0.92rem;">Dobré pondělní ráno! Tady je přehled nejdůležitějších termínů pro tento týden:</div>
-              <div class="msg-embed">
-                <h4>📅 Přehled daňových a odvodových termínů</h4>
-                <ul>
-                  <li><strong>20. v měsíci:</strong> Splatnost paušální daně (1. pásmo: 9 984 Kč).</li>
-                  <li><strong>Do konce měsíce:</strong> Záloha na sociální pojištění OSVČ (hlavní činnost min. 5 720 Kč).</li>
-                  <li><strong>Do 8. dne následujícího měsíce:</strong> Záloha na zdravotní pojištění (min. 3 306 Kč).</li>
-                  <li><strong>Kontrola limitu:</strong> Sleduj obrat za kalendářní rok pro DPH (2 000 000 Kč / 2 536 500 Kč).</li>
-                </ul>
+            </div>
+            <div class="locked-card">
+              <div class="locked-card-top"><span>⚖️ Porovnání režimů</span><span class="locked-tag">🔒 VIP Obsah</span></div>
+              <div class="locked-desc">Přehledné rozdíly mezi paušálem, daňovou evidencí, účetnictvím a s.r.o.</div>
+              <div class="blurred-lines">
+                <div class="b-line" style="width: 88%;"></div>
+                <div class="b-line" style="width: 70%;"></div>
+                <div class="b-line" style="width: 82%;"></div>
               </div>
             </div>
           </div>
         `
       },
-      tahaky: {
-        title: '# pdf-taháky',
-        topic: 'Jednostránkové přehledy a kompletní průvodci ke stažení',
+      {
+        catId: 'cat-boti',
+        header: '# 🤖daňový-hlídač🤖 • Automatický systém',
+        title: 'Krok 3 z 6: Automatický Daňový hlídač',
+        desc: 'Vlastní naprogramovaný bot sleduje důležité termíny a změny za tebe.',
         html: `
-          <div class="msg-row">
-            <div class="msg-avatar">SS</div>
-            <div>
-              <div class="msg-header">
-                <span class="msg-author">Samuel • TAXis</span>
-                <span class="msg-time">Aktualizováno pro 2026/2027</span>
+          <div class="dc-welcome-banner">
+            <div class="dc-welcome-kicker">🤖 Automatizace na serveru</div>
+            <h3>Daňový hlídač tě včas upozorní na důležité povinnosti</h3>
+            <p>Už nemusíš neustále kontrolovat kalendář záloh, přehledů nebo daňového přiznání. Bot posílá pravidelné přehledy přímo do kanálu.</p>
+          </div>
+          <div class="locked-card" style="margin-top: 12px;">
+            <div class="locked-card-top"><span>🤖 Ukázka hlášení Daňového hlídače</span><span class="locked-tag">🔒 Detail skryt</span></div>
+            <div class="locked-desc">Každé pondělí přehled aktuálních termínů, splatností záloh a důležitých legislativních novinek.</div>
+            <div class="blurred-lines">
+              <div class="b-line" style="width: 95%;"></div>
+              <div class="b-line" style="width: 84%;"></div>
+              <div class="b-line" style="width: 90%;"></div>
+              <div class="b-line" style="width: 65%;"></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        catId: 'cat-pomocnici',
+        header: 'Kategorie: pomocníci (8 kalkulaček a šablon)',
+        title: 'Krok 4 z 6: Praktické kalkulačky, šablony a generátory',
+        desc: 'Hotové pracovní nástroje pro každodenní administrativu OSVČ i s.r.o.',
+        html: `
+          <div class="dc-welcome-banner">
+            <div class="dc-welcome-kicker">🛠️ Sekce Pomocníci</div>
+            <h3>8 hotových nástrojů, které ti ušetří hodiny ruční práce</h3>
+            <p>V kategorii <strong>pomocníci</strong> najdeš samostatné kanály pro kalkulačku mezd, daňovou evidenci, tabulku faktur, knihu jízd, cash-flow plánovač, hodinovou sazbu, odpisy majetku i generátor faktur.</p>
+          </div>
+          <div class="spoiler-shield-grid">
+            <div class="locked-card">
+              <div class="locked-card-top"><span>📊 Kalkulačky &amp; Cash-flow</span><span class="locked-tag">🔒 VIP Nástroje</span></div>
+              <div class="locked-desc">Mzdy, hodinová sazba a plánování peněžních toků přehledně na jednom místě.</div>
+              <div class="blurred-lines">
+                <div class="b-line" style="width: 90%;"></div>
+                <div class="b-line" style="width: 75%;"></div>
               </div>
-              <div style="font-size: 0.92rem;">V tomto kanálu máš připnutou kompletní knihovnu ověřených PDF průvodců:</div>
-              <div class="msg-embed">
-                <h4>📄 Knihovna PDF taháků (připraveno ke stažení)</h4>
-                <ul>
-                  <li><strong>Daňová optimalizace pro OSVČ (6 stran):</strong> Výběr režimu, home office, auto, odpisy a důkazní břemeno.</li>
-                  <li><strong>Slevy na dani (2026 vs. 2027):</strong> Přehled slev + návrat slevy na studenta, školkovného a EET 2.0 od roku 2027.</li>
-                  <li><strong>Odpočty od základu daně (§ 15):</strong> DIP/penzijko (48 000 Kč), hypotéky a bytová družstva, dary (30 % v 2026).</li>
-                </ul>
+            </div>
+            <div class="locked-card">
+              <div class="locked-card-top"><span>📑 Evidence &amp; Fakturace</span><span class="locked-tag">🔒 VIP Nástroje</span></div>
+              <div class="locked-desc">Daňová evidence, tabulka faktur, kniha jízd, majetek a generátor faktur.</div>
+              <div class="blurred-lines">
+                <div class="b-line" style="width: 86%;"></div>
+                <div class="b-line" style="width: 72%;"></div>
               </div>
             </div>
           </div>
         `
       },
-      sablony: {
-        title: '# šablony-a-kalkulačky',
-        topic: 'Hotové tabulky pro evidenci příjmů, výdajů a srovnání režimů',
+      {
+        catId: 'cat-komunita',
+        header: 'Kategorie: diskuze & zpětná vazba',
+        title: 'Krok 5 z 6: Komunita podnikatelů, dotazy a networking',
+        desc: 'Místo pro sdílení zkušeností z praxe a návrhy na další rozšíření serveru.',
         html: `
-          <div class="msg-row">
-            <div class="msg-avatar">SS</div>
-            <div>
-              <div class="msg-header">
-                <span class="msg-author">Samuel • TAXis</span>
-                <span class="msg-time">Připnutá zpráva</span>
+          <div class="dc-welcome-banner">
+            <div class="dc-welcome-kicker">💬 Komunitní zázemí</div>
+            <h3>Nejste na podnikání sami</h3>
+            <p>V kanálech <strong>#❓dotazy❓</strong>, <strong>#🤝networking🤝</strong> a <strong>#💬pokec💬</strong> můžeš diskutovat s ostatními OSVČ a majiteli s.r.o., sdílet kontakty a ověřené postupy z praxe.</p>
+          </div>
+          <div class="spoiler-shield-grid">
+            <div class="locked-card">
+              <div class="locked-card-top"><span># ❓dotazy❓</span><span class="locked-tag">🔒 VIP Diskuze</span></div>
+              <div class="locked-desc">Prostor pro tvoje praktické otázky z fungování OSVČ i s.r.o.</div>
+              <div class="blurred-lines">
+                <div class="b-line" style="width: 88%;"></div>
+                <div class="b-line" style="width: 66%;"></div>
               </div>
-              <div style="font-size: 0.92rem;">Stáhni si připravené tabulky, do kterých jen doplníš svá čísla:</div>
-              <div class="msg-embed">
-                <h4>📊 Excel šablony a kontrolní checklisty</h4>
-                <ul>
-                  <li><strong>Srovnávač režimů OSVČ:</strong> Paušální daň vs. výdajový paušál vs. skutečné výdaje včetně slev.</li>
-                  <li><strong>Evidence příjmů a pohledávek:</strong> Jednoduchá tabulka pro hlídání obratu pro DPH podle DUZP.</li>
-                  <li><strong>Checklist na přelom roku:</strong> Co zkontrolovat a uhradit do 31. 12. a do 10. 1.</li>
-                </ul>
-              </div>
+            </div>
+            <div class="locked-card">
+              <div class="locked-card-top"><span># ⭐ | recenze-materiálů</span><span class="locked-tag">Zpětná vazba</span></div>
+              <div class="locked-desc">Hodnocení stávajících materiálů a hlasování o tom, jaké další nástroje přidáme.</div>
             </div>
           </div>
         `
       },
-      komunita: {
-        title: '# vip-diskuze',
-        topic: 'Sdílení praktických zkušeností mezi členy komunity',
+      {
+        catId: 'cat-materialy',
+        header: 'Prohlídka dokončena • Připraveno k odemčení',
+        title: 'Krok 6 z 6: Prošel jsi celý server! Teď si můžeš odemknout VIP přístup',
+        desc: 'Klikni na tlačítko níže a přejdi k aktivaci členství za 199 Kč / měsíc.',
         html: `
-          <div class="msg-row">
-            <div class="msg-avatar">MK</div>
-            <div>
-              <div class="msg-header">
-                <span class="msg-author">Martin (OSVČ • IT)</span>
-                <span class="msg-time">Včera v 19:42</span>
-              </div>
-              <div style="font-size: 0.92rem;">Díky za tahák k Identifikované osobě – kupuju reklamu na Meta Ads a díky tomu jsem se včas zaregistroval do 15 dnů bez pokuty.</div>
-            </div>
-          </div>
-          <div class="msg-row">
-            <div class="msg-avatar">SS</div>
-            <div>
-              <div class="msg-header">
-                <span class="msg-author">Samuel • TAXis</span>
-                <span class="msg-time">Včera v 19:50</span>
-              </div>
-              <div style="font-size: 0.92rem;">Super, přesně proto to dáváme dohromady! Nezapomeň pak podávat přiznání k DPH vždy do 25. dne v měsíci, kdy reklamu nakoupíš.</div>
-            </div>
+          <div class="dc-welcome-banner" style="border-color: #16A34A;">
+            <div class="dc-welcome-kicker" style="color: #4ADE80;">✓ Prohlídka dokončena</div>
+            <h3>Všechny kanály, kalkulačky i Daňový hlídač jsou připraveny</h3>
+            <p style="margin-bottom: 16px;">Aktivací VIP členství získáš okamžitý přístup ke všem 8 studijním kanálům, 8 pomocníkům, automatickému hlídači termínů i komunitní diskuzi.</p>
+            <a href="#cenik" style="display: inline-block; background: #16A34A; color: #fff; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none;">Přejít k odemčení přístupu (199 Kč / měs.) ↓</a>
           </div>
         `
-      }
-    };
-
-    function switchChannel(key, btn) {
-      document.querySelectorAll('.channel-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const data = discordChannels[key];
-      document.getElementById('dc-channel-title').textContent = data.title;
-      document.getElementById('dc-channel-topic').textContent = data.topic;
-      document.getElementById('dc-messages').innerHTML = data.html;
-    }
-
-    // 2. Živá mini-kalkulačka 2026
-    let currentRate = 60;
-    let isMainActivity = true;
-
-    function formatCzk(num) {
-      return Math.round(num).toLocaleString('cs-CZ') + ' Kč';
-    }
-
-    function setRate(rate, btn) {
-      currentRate = rate;
-      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      updateCalculator();
-    }
-
-    function setMainActivity(isMain, btn) {
-      isMainActivity = isMain;
-      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      updateCalculator();
-    }
-
-    function updateCalculator() {
-      const income = Number(document.getElementById('incomeRange').value);
-      document.getElementById('incomeDisplay').textContent = formatCzk(income);
-      document.getElementById('rate-label').textContent = currentRate + ' %';
-
-      // Stropy výdajových paušálů (§ 7 odst. 7 ZDP)
-      const maxExpMap = { 80: 1600000, 60: 1200000, 40: 800000 };
-      const expenses = Math.min(income * (currentRate / 100), maxExpMap[currentRate]);
-      const taxBase = Math.max(0, income - expenses);
-
-      // Daň z příjmů (15 % do 1 762 812 Kč - sleva na poplatníka 30 840 Kč)
-      const rawTax = taxBase * 0.15;
-      const incomeTax = Math.max(0, rawTax - 30840);
-
-      // Sociální pojištění (29,2 % z 55 % základu daně; min. záloha hlavní 2026 = 5 720 Kč/měs = 68 640 Kč/rok)
-      const socBase = taxBase * 0.55;
-      const calcSoc = socBase * 0.292;
-      const socialIns = isMainActivity ? Math.max(68640, calcSoc) : calcSoc;
-
-      // Zdravotní pojištění (13,5 % z 50 % základu daně; min. záloha hlavní 2026 = 3 306 Kč/měs = 39 672 Kč/rok)
-      const healthBase = taxBase * 0.50;
-      const calcHealth = healthBase * 0.135;
-      const healthIns = isMainActivity ? Math.max(39672, calcHealth) : calcHealth;
-
-      const totalVydajovy = incomeTax + socialIns + healthIns;
-
-      // Paušální daň 2026 pásma
-      let band = 3;
-      let monthlyPausal = 27139;
-      if (
-        income <= 1000000 ||
-        (income <= 1500000 && (currentRate === 60 || currentRate === 80)) ||
-        (income <= 2000000 && currentRate === 80)
-      ) {
-        band = 1;
-        monthlyPausal = 9984;
-      } else if (
-        income <= 1500000 ||
-        (income <= 2000000 && (currentRate === 60 || currentRate === 80))
-      ) {
-        band = 2;
-        monthlyPausal = 16745;
-      }
-
-      const totalPausalni = monthlyPausal * 12;
-
-      document.getElementById('band-label').textContent = band + '. pásmo';
-      document.getElementById('band-monthly').textContent = formatCzk(monthlyPausal) + ' / měs. • bez přiznání a přehledů';
-      document.getElementById('res-pausalni-yr').textContent = formatCzk(totalPausalni);
-      document.getElementById('res-vydajovy-yr').textContent = formatCzk(totalVydajovy);
-
-      const boxPausalni = document.getElementById('box-pausalni');
-      const boxVydajovy = document.getElementById('box-vydajovy');
-      const verdict = document.getElementById('calc-verdict');
-      const diff = Math.abs(totalVydajovy - totalPausalni);
-
-      boxPausalni.classList.remove('winner');
-      boxVydajovy.classList.remove('winner');
-
-      if (!isMainActivity) {
-        boxVydajovy.classList.add('winner');
-        verdict.textContent = 'U vedlejší činnosti se neplatí minimální zálohy – výdajový paušál vychází výhodněji o ' + formatCzk(diff) + ' ročně.';
-      } else if (totalPausalni < totalVydajovy) {
-        boxPausalni.classList.add('winner');
-        verdict.textContent = 'Paušální daň (' + band + '. pásmo) vychází výhodněji o ' + formatCzk(diff) + ' ročně a ušetří ti papírování.';
-      } else {
-        boxVydajovy.classList.add('winner');
-        verdict.textContent = 'Výdajový paušál (' + currentRate + ' %) vychází finančně lépe o ' + formatCzk(diff) + ' ročně (zvlášť pokud uplatníš i další slevy).';
-      }
-    }
-
-    // 3. Interaktivní knihovna PDF taháků
-    const pdfData = [
-      {
-        title: '1. Daňová optimalizace pro OSVČ',
-        badge: 'Kompletní průvodce • 6 stran',
-        points: [
-          'Přehledné srovnání tří režimů: skutečné výdaje (daňová evidence), výdajový paušál (80/60/40/30 %) a paušální daň 2026.',
-          'Praktická pravidla pro uznatelné výdaje: elektronika do 80 000 Kč jednorázově, home office podle podlahové plochy bytu a paušál na auto (5 000 / 4 000 Kč měsíčně).',
-          'Důkazní břemeno před finančním úřadem: proč neprojdou obědy v restauraci jako „pracovní porada“ a jak správně dokládat pracovní cesty.'
-        ]
-      },
-      {
-        title: '2. Šedá zóna účtenek a hraniční výdaje',
-        badge: 'Jednostránkový tahák • PDF',
-        points: [
-          'Co musí obsahovat daňový doklad a kdy stačí zjednodušený doklad do 10 000 Kč včetně DPH.',
-          'Jak správně obhájit nákup telefonu, notebooku, softwaru nebo oblečení při případné kontrole ze strany FÚ.',
-          'Přehled položek, které zákon o daních z příjmů (§ 25 ZDP) výslovně zakazuje dát do nákladů.'
-        ]
-      },
-      {
-        title: '3. Zlomové body pro změnu režimu a DPH',
-        badge: 'Jednostránkový tahák • PDF',
-        points: [
-          'Dvě klíčové hranice obratu pro DPH v kalendářním roce: 2 000 000 Kč (plátcem od 1. 1. dalšího roku) a 2 536 500 Kč (plátcem ihned následující den).',
-          'Pozor na Identifikovanou osobu: kdy se jí staneš už při nákupu reklamy na Meta/Google Ads nebo zahraničního softwaru za pár stokorun.',
-          'Kdy se vyplatí přejít z výdajového paušálu na paušální daň nebo založit s.r.o.'
-        ]
-      },
-      {
-        title: '4. Slevy na dani (2026 vs. novinky od 2027)',
-        badge: 'Jednostránkový tahák • Aktualizováno',
-        points: [
-          'Přehled slev pro přiznání za rok 2026: sleva na poplatníka 30 840 Kč, manžel/ka pečující o dítě do 3 let (24 840 Kč) a zvýhodnění na děti (včetně dvojnásobku pro ZTP/P).',
-          'Novinky od 1. ledna 2027 (zákon č. 180/2026 Sb.): návrat slevy na studenta (4 020 Kč/rok) a školkovného (až 24 900 Kč na dítě).',
-          'Nová sleva na evidenci tržeb (EET 2.0) od roku 2027 až 5 000 Kč a pravidla pro její uplatnění.'
-        ]
-      },
-      {
-        title: '5. Odpočty od základu daně (§ 15 ZDP)',
-        badge: 'Jednostránkový tahák • Aktualizováno',
-        points: [
-          'Společný roční limit 48 000 Kč na produkty spoření na stáří (DIP, doplňkové penzijní spoření nad 1 700 Kč/měs., životní pojištění).',
-          'Úroky z hypotéky (limit 150 000 Kč, resp. 300 000 Kč při obstarání bydlení do 31. 12. 2020) včetně novinky od roku 2026 pro členy bytových družstev.',
-          'Dary na veřejně prospěšné účely (zvýšený limit 30 % základu daně platný do konce roku 2026, od roku 2027 návrat na 15 %) + odběr krve (3 000 Kč) a kostní dřeně (20 000 Kč).'
-        ]
       }
     ];
 
-    function selectPdf(index, btn) {
-      document.querySelectorAll('.pdf-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      const item = pdfData[index];
-      const pointsHtml = item.points.map(p => `<li>${p}</li>`).join('');
-      document.getElementById('pdf-sheet').innerHTML = `
-        <div class="pdf-sheet-head">
-          <h3>${item.title}</h3>
-          <span class="pdf-sheet-badge">${item.badge}</span>
-        </div>
-        <div class="pdf-sheet-body">
-          <ul>${pointsHtml}</ul>
-        </div>
-      `;
+    let currentStep = 0;
+
+    function renderStep(index) {
+      currentStep = index;
+      const step = tourSteps[index];
+
+      // Update header & texts
+      document.getElementById('top-step-indicator').textContent = `Průvodce serverem: Krok ${index + 1} z ${tourSteps.length}`;
+      document.getElementById('step-title').textContent = step.title;
+      document.getElementById('step-desc').textContent = step.desc;
+      document.getElementById('dc-active-header').textContent = step.header;
+      document.getElementById('dc-active-badge').textContent = `Náhled struktury • Krok ${index + 1}/${tourSteps.length}`;
+      document.getElementById('dc-stage-content').innerHTML = step.html;
+
+      // Update step pills
+      const pills = document.querySelectorAll('.step-pill-btn');
+      pills.forEach((pill, i) => {
+        pill.classList.remove('active', 'done');
+        if (i === index) pill.classList.add('active');
+        else if (i < index) pill.classList.add('done');
+      });
+
+      // Highlight matching category in Discord sidebar
+      document.querySelectorAll('.dc-cat-group').forEach(cat => cat.classList.remove('highlighted'));
+      const activeCat = document.getElementById(step.catId);
+      if (activeCat) {
+        activeCat.classList.add('highlighted');
+      }
+
+      // Update Prev / Next buttons
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      prevBtn.disabled = index === 0;
+
+      if (index === tourSteps.length - 1) {
+        nextBtn.textContent = 'Přejít k platbě (199 Kč) ↓';
+        nextBtn.classList.add('finish');
+      } else {
+        nextBtn.textContent = 'Další krok →';
+        nextBtn.classList.remove('finish');
+      }
     }
 
-    // 4. Modální okna a scroll animace
+    function goToStep(index) {
+      renderStep(index);
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        renderStep(currentStep - 1);
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < tourSteps.length - 1) {
+        renderStep(currentStep + 1);
+      } else {
+        document.getElementById('cenik').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Modals
     function openModal(id) {
       document.getElementById(id).classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -1698,21 +1540,8 @@
       }
     });
 
-    // Inicializace výchozího obsahu
-    switchChannel('hlidac', document.querySelector('.channel-btn'));
-    updateCalculator();
-    selectPdf(0, document.querySelector('.pdf-tab'));
-
-    // Plynulé zobrazení sekcí při scrollování
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // Init
+    renderStep(0);
   </script>
 </body>
 </html>
