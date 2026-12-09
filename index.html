@@ -8,9 +8,11 @@
   <style>
     :root {
       --navy: #0F294A;
+      --navy-dark: #091B32;
       --navy-light: #163863;
       --blue: #1D4ED8;
       --blue-hover: #1E40AF;
+      --blue-soft: #DBEAFE;
       --bg: #F8FAFC;
       --surface: #FFFFFF;
       --text: #0F172A;
@@ -18,8 +20,13 @@
       --border: #E2E8F0;
       --accent-soft: #EFF6FF;
       --success: #059669;
+      --success-bg: #ECFDF5;
       --warning-bg: #FEFCE8;
       --warning-border: #FDE047;
+      --discord-bg: #1E1F22;
+      --discord-sidebar: #2B2D31;
+      --discord-chat: #313338;
+      --discord-hover: #35373C;
     }
 
     * {
@@ -41,17 +48,18 @@
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* Navigation */
     header.topbar {
-      background: var(--navy);
+      background: rgba(15, 41, 74, 0.96);
+      backdrop-filter: blur(10px);
       color: #fff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 16px 0;
+      padding: 14px 0;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -61,6 +69,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .brand {
@@ -85,6 +94,30 @@
       letter-spacing: 0.04em;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a.nav-item {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a.nav-item:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links a.nav-item {
+        display: none;
+      }
+    }
+
     .nav-cta {
       background: #fff;
       color: var(--navy);
@@ -103,14 +136,20 @@
 
     /* Hero */
     .hero {
-      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(29, 78, 216, 0.25), transparent 45%),
+        linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #fff;
-      padding: 64px 0 72px;
+      padding: 68px 0 76px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
     .hero-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #E2E8F0;
@@ -121,11 +160,19 @@
       margin-bottom: 20px;
     }
 
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #34D399;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
     .hero h1 {
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      line-height: 1.2;
+      font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+      line-height: 1.18;
       font-weight: 800;
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto 18px;
       letter-spacing: -0.02em;
     }
@@ -133,8 +180,15 @@
     .hero p {
       font-size: 1.1rem;
       color: #CBD5E1;
-      max-width: 650px;
+      max-width: 660px;
       margin: 0 auto 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .btn-primary {
@@ -142,8 +196,8 @@
       background: var(--blue);
       color: #fff;
       font-weight: 700;
-      font-size: 1.05rem;
-      padding: 16px 32px;
+      font-size: 1.02rem;
+      padding: 15px 30px;
       border-radius: 10px;
       text-decoration: none;
       box-shadow: 0 10px 25px rgba(29, 78, 216, 0.35);
@@ -155,19 +209,48 @@
       transform: translateY(-2px);
     }
 
+    .btn-secondary {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.02rem;
+      padding: 15px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
     .hero-subnote {
-      margin-top: 14px;
+      margin-top: 18px;
       font-size: 0.85rem;
       color: #94A3B8;
     }
 
     /* Sections */
     section {
-      padding: 64px 0;
+      padding: 68px 0;
+    }
+
+    .section-tag {
+      display: block;
+      text-align: center;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
     }
 
     .section-title {
-      font-size: 1.75rem;
+      font-size: clamp(1.55rem, 3vw, 1.95rem);
       font-weight: 800;
       color: var(--navy);
       text-align: center;
@@ -178,52 +261,482 @@
     .section-subtitle {
       text-align: center;
       color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 40px;
+      max-width: 640px;
+      margin: 0 auto 42px;
       font-size: 1rem;
     }
 
-    /* Features Grid */
-    .grid-2 {
+    /* Interactive Discord Preview */
+    .discord-window {
+      background: var(--discord-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+      border: 1px solid #3F4147;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: 260px 1fr;
+      min-height: 410px;
+      color: #DBDEE1;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    @media (max-width: 760px) {
+      .discord-window {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .card-icon {
-      display: inline-flex;
+    .discord-sidebar {
+      background: var(--discord-sidebar);
+      padding: 16px 12px;
+      border-right: 1px solid #1E1F22;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .discord-server-header {
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.98rem;
+      padding: 4px 8px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .discord-server-header span {
+      font-size: 0.7rem;
+      background: var(--blue);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .discord-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #949BA4;
+      padding: 0 8px 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .channel-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #949BA4;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-family: inherit;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .channel-btn:hover {
+      background: var(--discord-hover);
+      color: #DBDEE1;
+    }
+
+    .channel-btn.active {
+      background: #404249;
+      color: #fff;
+    }
+
+    .discord-user-bar {
+      margin-top: 18px;
+      padding: 10px;
+      background: #232428;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #949BA4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .role-pill {
+      background: rgba(29, 78, 216, 0.35);
+      border: 1px solid #3B82F6;
+      color: #93C5FD;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .discord-main {
+      background: var(--discord-chat);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .discord-topbar {
+      padding: 14px 20px;
+      border-bottom: 1px solid #26272B;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.96rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .discord-topbar span.topic {
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: #949BA4;
+    }
+
+    @media (max-width: 600px) {
+      .discord-topbar span.topic {
+        display: none;
+      }
+    }
+
+    .discord-messages {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .msg-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid #3B82F6;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
-      background: var(--accent-soft);
-      color: var(--blue);
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      margin-bottom: 14px;
+      flex-shrink: 0;
     }
 
-    .card h3 {
-      font-size: 1.12rem;
+    .msg-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .msg-author {
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.94rem;
+    }
+
+    .bot-tag {
+      background: #5865F2;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .msg-time {
+      font-size: 0.74rem;
+      color: #949BA4;
+    }
+
+    .msg-embed {
+      background: #2B2D31;
+      border-left: 4px solid #3B82F6;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 8px;
+      max-width: 580px;
+    }
+
+    .msg-embed h4 {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .msg-embed p, .msg-embed li {
+      font-size: 0.87rem;
+      color: #DBDEE1;
+      line-height: 1.5;
+    }
+
+    .msg-embed ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    /* Interactive Tax Regime Calculator */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .calc-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+
+    .calc-group {
+      margin-bottom: 22px;
+    }
+
+    .calc-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .calc-label-row label {
+      font-weight: 700;
       color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
       font-size: 0.95rem;
     }
 
+    .calc-value-badge {
+      background: var(--accent-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .pill-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pill-selector.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seg-btn {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--blue);
+    }
+
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .calc-results {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .res-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .res-box.winner {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .res-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .res-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .res-amount {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .calc-verdict {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .calc-note {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Interactive PDF Library Previewer */
+    .pdf-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pdf-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .pdf-tab:hover {
+      border-color: var(--blue);
+    }
+
+    .pdf-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .pdf-preview-sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .pdf-sheet-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pdf-sheet-head h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .pdf-sheet-badge {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pdf-sheet-body {
+      padding: 26px 28px;
+    }
+
+    .pdf-sheet-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pdf-sheet-body li {
+      padding-left: 26px;
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .pdf-sheet-body li::before {
+      content: "▪";
+      position: absolute;
+      left: 4px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
     /* Fit comparison */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
     .fit-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -345,11 +858,12 @@
       padding: 15px 20px;
       border-radius: 10px;
       text-decoration: none;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .pricing-btn:hover {
       background: var(--blue-hover);
+      transform: translateY(-1px);
     }
 
     .disclaimer-box {
@@ -456,7 +970,7 @@
       color: #fff;
     }
 
-    /* Modals for VOP & GDPR */
+    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -523,6 +1037,18 @@
     .modal-card ul {
       padding-left: 20px;
     }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -533,59 +1059,176 @@
       <a href="#" class="brand">
         TAXis <span class="brand-badge">VIP Komunita</span>
       </a>
-      <a href="#cenik" class="nav-cta">Vstoupit za 199 Kč</a>
+      <nav class="nav-links">
+        <a href="#nahled" class="nav-item">Náhled Discordu</a>
+        <a href="#kalkulacka" class="nav-item">Mini-kalkulačka</a>
+        <a href="#tahaky" class="nav-item">PDF taháky</a>
+        <a href="#cenik" class="nav-cta">Vstoupit za 199 Kč</a>
+      </nav>
     </div>
   </header>
 
-  <!-- Hlavní sekce (Hero) -->
+  <!-- Hlavní sekce -->
   <section class="hero">
     <div class="container">
-      <div class="hero-pill">Praktický informační servis pro OSVČ a s.r.o.</div>
+      <div class="hero-pill">
+        <span class="pulse-dot"></span> Praktický informační servis pro OSVČ a s.r.o.
+      </div>
       <h1>Přestaň ztrácet čas googlením daní a hlídáním termínů</h1>
       <p>
         Uzavřená členská komunita na Discordu pro začínající i pokročilé podnikatele. Získej automatického Daňového hlídače, jednostránkové PDF taháky, kalkulačky a přehledný systém.
       </p>
-      <a href="#cenik" class="btn-primary">Vstoupit do VIP sekce za 199 Kč / měsíc</a>
+      <div class="hero-actions">
+        <a href="#cenik" class="btn-primary">Vstoupit do VIP sekce za 199 Kč / měsíc</a>
+        <a href="#nahled" class="btn-secondary">Prokliknout ukázku serveru</a>
+      </div>
       <div class="hero-subnote">Okamžité přidělení role na Discordu po zaplacení • Zrušíš kdykoliv jedním kliknutím</div>
     </div>
   </section>
 
-  <!-- Co uvnitř získáš -->
-  <section>
+  <!-- Interaktivní náhled Discordu -->
+  <section id="nahled" class="reveal">
     <div class="container">
-      <h2 class="section-title">Co přesně jako VIP člen získáš</h2>
-      <p class="section-subtitle">Žádné stostránkové citace zákonů. Praktické nástroje a přehledy, které ti ušetří čas a pomohou udržet v podnikání pořádek.</p>
+      <span class="section-tag">Interaktivní ukázka</span>
+      <h2 class="section-title">Nahlédni přímo do VIP sekce na Discordu</h2>
+      <p class="section-subtitle">Klikni na jednotlivé kanály v levém menu a podívej se, jak vypadá pondělní hlášení bota nebo sdílení taháků uvnitř.</p>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-icon">01</div>
-          <h3>Automatický Daňový hlídač</h3>
-          <p>Každé pondělí dostaneš na Discordu přehled nadcházejících termínů a povinností (zálohy, přehledy, přiznání, kontrolní data), takže na nic důležitého nezapomeneš.</p>
+      <div class="discord-window">
+        <div class="discord-sidebar">
+          <div>
+            <div class="discord-server-header">
+              TAXis • Podnikání & Daně <span>VIP</span>
+            </div>
+            <div class="discord-cat">VIP Sekce (Po aktivaci)</div>
+            <button type="button" class="channel-btn active" onclick="switchChannel('hlidac', this)">
+              # daňový-hlídač
+            </button>
+            <button type="button" class="channel-btn" onclick="switchChannel('tahaky', this)">
+              # pdf-taháky
+            </button>
+            <button type="button" class="channel-btn" onclick="switchChannel('sablony', this)">
+              # šablony-a-kalkulačky
+            </button>
+            <button type="button" class="channel-btn" onclick="switchChannel('komunita', this)">
+              # vip-diskuze
+            </button>
+          </div>
+
+          <div class="discord-user-bar">
+            <span>Tvůj účet</span>
+            <span class="role-pill">@VIP Člen</span>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-icon">02</div>
-          <h3>Knihovna jednostránkových PDF taháků</h3>
-          <p>Srozumitelné návody na konkrétní situace: legální daňové optimalizace, pravidla pro účtenky, zlomové body pro změnu režimu, slevy na dani i odpočty od základu daně.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">03</div>
-          <h3>Praktické šablony a kalkulačky</h3>
-          <p>Hotové přehledové tabulky – například srovnání paušální daně vs. výdajového paušálu, evidence příjmů a výdajů nebo kontrolní checklisty na přelom roku.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">04</div>
-          <h3>Uzavřená komunita podnikatelů</h3>
-          <p>Prostor na Discordu pro sdílení praktických zkušeností, ověřených postupů a vzájemnou inspiraci s dalšími OSVČ a majiteli s.r.o.</p>
+        <div class="discord-main">
+          <div class="discord-topbar">
+            <span id="dc-channel-title"># daňový-hlídač</span>
+            <span class="topic" id="dc-channel-topic">Automatický pondělní přehled povinností a termínů</span>
+          </div>
+          <div class="discord-messages" id="dc-messages">
+            <!-- Dynamicky plněno přes JS -->
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Živá mini-kalkulačka 2026 -->
+  <section id="kalkulacka" style="background: #F1F5F9;" class="reveal">
+    <div class="container">
+      <span class="section-tag">Vyzkoušej si nástroj</span>
+      <h2 class="section-title">Rychlé srovnání 2026: Paušální daň vs. Výdajový paušál</h2>
+      <p class="section-subtitle">Posuň své roční příjmy a zjisti orientační rozdíl v celkových odvodech za rok 2026. Detailní kalkulačku včetně slev na děti či manžela najdeš uvnitř VIP sekce.</p>
+
+      <div class="calc-card">
+        <div>
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <label for="incomeRange">Roční příjmy z podnikání</label>
+              <span class="calc-value-badge" id="incomeDisplay">950 000 Kč</span>
+            </div>
+            <input type="range" id="incomeRange" min="300000" max="2000000" step="50000" value="950000" oninput="updateCalculator()" />
+            <div class="range-ticks">
+              <span>300 tis. Kč</span>
+              <span>1 mil. Kč</span>
+              <span>1,5 mil. Kč</span>
+              <span>2 mil. Kč</span>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <label>Výše výdajového paušálu dle činnosti</label>
+            </div>
+            <div class="pill-selector">
+              <button type="button" class="seg-btn active" data-rate="60" onclick="setRate(60, this)">60 % (Volná živnost)</button>
+              <button type="button" class="seg-btn" data-rate="80" onclick="setRate(80, this)">80 % (Řemeslná)</button>
+              <button type="button" class="seg-btn" data-rate="40" onclick="setRate(40, this)">40 % (Svobodná)</button>
+            </div>
+          </div>
+
+          <div class="calc-group" style="margin-bottom: 0;">
+            <div class="calc-label-row">
+              <label>Typ činnosti OSVČ</label>
+            </div>
+            <div class="pill-selector two-col">
+              <button type="button" class="seg-btn active" onclick="setMainActivity(true, this)">Hlavní činnost</button>
+              <button type="button" class="seg-btn" onclick="setMainActivity(false, this)">Vedlejší činnost</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="res-box" id="box-pausalni">
+            <div>
+              <div class="res-title">Paušální daň 2026 (<span id="band-label">1. pásmo</span>)</div>
+              <div class="res-sub" id="band-monthly">9 984 Kč / měs. • bez přiznání a přehledů</div>
+            </div>
+            <div class="res-amount" id="res-pausalni-yr">119 808 Kč</div>
+          </div>
+
+          <div class="res-box" id="box-vydajovy">
+            <div>
+              <div class="res-title">Výdajový paušál (<span id="rate-label">60 %</span>)</div>
+              <div class="res-sub">Daň z příjmů + sociální + zdravotní</div>
+            </div>
+            <div class="res-amount" id="res-vydajovy-yr">134 472 Kč</div>
+          </div>
+
+          <div class="calc-verdict" id="calc-verdict">
+            Při těchto příjmech vychází paušální daň výhodněji o 14 664 Kč ročně.
+          </div>
+          <div class="calc-note">
+            Orientační výpočet pro rok 2026 (po základní slevě na poplatníka 30 840 Kč, bez dalších slev na děti/manžela).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interaktivní knihovna PDF taháků -->
+  <section id="tahaky" class="reveal">
+    <div class="container">
+      <span class="section-tag">Knihovna materiálů</span>
+      <h2 class="section-title">Co najdeš v našich PDF tahácích</h2>
+      <p class="section-subtitle">Přepni si jednotlivé taháky a podívej se na konkrétní body, které v nich máš přehledně zpracované na jedné stránce.</p>
+
+      <div class="pdf-tabs">
+        <button type="button" class="pdf-tab active" onclick="selectPdf(0, this)">1. Daňové optimalizace</button>
+        <button type="button" class="pdf-tab" onclick="selectPdf(1, this)">2. Šedá zóna účtenek</button>
+        <button type="button" class="pdf-tab" onclick="selectPdf(2, this)">3. Zlomové body režimů</button>
+        <button type="button" class="pdf-tab" onclick="selectPdf(3, this)">4. Slevy na dani (2026/2027)</button>
+        <button type="button" class="pdf-tab" onclick="selectPdf(4, this)">5. Odpočty od základu daně</button>
+      </div>
+
+      <div class="pdf-preview-sheet" id="pdf-sheet">
+        <!-- Dynamicky plněno přes JS -->
+      </div>
+    </div>
+  </section>
+
   <!-- Pro koho to je / není -->
-  <section style="background: #F1F5F9;">
+  <section style="background: #F1F5F9;" class="reveal">
     <div class="container">
       <h2 class="section-title">Je tato komunita pro tebe?</h2>
       <p class="section-subtitle">Férově na rovinu: co od členství čekat a co naopak neposkytujeme.</p>
@@ -614,8 +1257,9 @@
   </section>
 
   <!-- Ceník -->
-  <section id="cenik">
+  <section id="cenik" class="reveal">
     <div class="container">
+      <span class="section-tag">Členství</span>
       <h2 class="section-title">Jednoduché členství bez závazků</h2>
       <p class="section-subtitle">Jeden tarif, okamžitý přístup ke všem materiálům i automatickému botovi.</p>
 
@@ -647,7 +1291,7 @@
   </section>
 
   <!-- Časté dotazy -->
-  <section style="background: #F1F5F9;">
+  <section style="background: #F1F5F9;" class="reveal">
     <div class="container">
       <h2 class="section-title">Časté dotazy</h2>
       <p class="section-subtitle">Vše, co potřebuješ vědět před vstupem.</p>
@@ -676,7 +1320,7 @@
     </div>
   </section>
 
-  <!-- Patička s povinnými údaji pro schválení platební brány -->
+  <!-- Patička -->
   <footer>
     <div class="container">
       <div class="footer-grid">
@@ -759,6 +1403,278 @@
   </div>
 
   <script>
+    // 1. Interaktivní Discord přepínač kanálů
+    const discordChannels = {
+      hlidac: {
+        title: '# daňový-hlídač',
+        topic: 'Automatický pondělní přehled povinností a termínů',
+        html: `
+          <div class="msg-row">
+            <div class="msg-avatar">DH</div>
+            <div>
+              <div class="msg-header">
+                <span class="msg-author">Daňový hlídač</span>
+                <span class="bot-tag">BOT</span>
+                <span class="msg-time">Pondělí v 08:00</span>
+              </div>
+              <div style="font-size: 0.92rem;">Dobré pondělní ráno! Tady je přehled nejdůležitějších termínů pro tento týden:</div>
+              <div class="msg-embed">
+                <h4>📅 Přehled daňových a odvodových termínů</h4>
+                <ul>
+                  <li><strong>20. v měsíci:</strong> Splatnost paušální daně (1. pásmo: 9 984 Kč).</li>
+                  <li><strong>Do konce měsíce:</strong> Záloha na sociální pojištění OSVČ (hlavní činnost min. 5 720 Kč).</li>
+                  <li><strong>Do 8. dne následujícího měsíce:</strong> Záloha na zdravotní pojištění (min. 3 306 Kč).</li>
+                  <li><strong>Kontrola limitu:</strong> Sleduj obrat za kalendářní rok pro DPH (2 000 000 Kč / 2 536 500 Kč).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      tahaky: {
+        title: '# pdf-taháky',
+        topic: 'Jednostránkové přehledy a kompletní průvodci ke stažení',
+        html: `
+          <div class="msg-row">
+            <div class="msg-avatar">SS</div>
+            <div>
+              <div class="msg-header">
+                <span class="msg-author">Samuel • TAXis</span>
+                <span class="msg-time">Aktualizováno pro 2026/2027</span>
+              </div>
+              <div style="font-size: 0.92rem;">V tomto kanálu máš připnutou kompletní knihovnu ověřených PDF průvodců:</div>
+              <div class="msg-embed">
+                <h4>📄 Knihovna PDF taháků (připraveno ke stažení)</h4>
+                <ul>
+                  <li><strong>Daňová optimalizace pro OSVČ (6 stran):</strong> Výběr režimu, home office, auto, odpisy a důkazní břemeno.</li>
+                  <li><strong>Slevy na dani (2026 vs. 2027):</strong> Přehled slev + návrat slevy na studenta, školkovného a EET 2.0 od roku 2027.</li>
+                  <li><strong>Odpočty od základu daně (§ 15):</strong> DIP/penzijko (48 000 Kč), hypotéky a bytová družstva, dary (30 % v 2026).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      sablony: {
+        title: '# šablony-a-kalkulačky',
+        topic: 'Hotové tabulky pro evidenci příjmů, výdajů a srovnání režimů',
+        html: `
+          <div class="msg-row">
+            <div class="msg-avatar">SS</div>
+            <div>
+              <div class="msg-header">
+                <span class="msg-author">Samuel • TAXis</span>
+                <span class="msg-time">Připnutá zpráva</span>
+              </div>
+              <div style="font-size: 0.92rem;">Stáhni si připravené tabulky, do kterých jen doplníš svá čísla:</div>
+              <div class="msg-embed">
+                <h4>📊 Excel šablony a kontrolní checklisty</h4>
+                <ul>
+                  <li><strong>Srovnávač režimů OSVČ:</strong> Paušální daň vs. výdajový paušál vs. skutečné výdaje včetně slev.</li>
+                  <li><strong>Evidence příjmů a pohledávek:</strong> Jednoduchá tabulka pro hlídání obratu pro DPH podle DUZP.</li>
+                  <li><strong>Checklist na přelom roku:</strong> Co zkontrolovat a uhradit do 31. 12. a do 10. 1.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      komunita: {
+        title: '# vip-diskuze',
+        topic: 'Sdílení praktických zkušeností mezi členy komunity',
+        html: `
+          <div class="msg-row">
+            <div class="msg-avatar">MK</div>
+            <div>
+              <div class="msg-header">
+                <span class="msg-author">Martin (OSVČ • IT)</span>
+                <span class="msg-time">Včera v 19:42</span>
+              </div>
+              <div style="font-size: 0.92rem;">Díky za tahák k Identifikované osobě – kupuju reklamu na Meta Ads a díky tomu jsem se včas zaregistroval do 15 dnů bez pokuty.</div>
+            </div>
+          </div>
+          <div class="msg-row">
+            <div class="msg-avatar">SS</div>
+            <div>
+              <div class="msg-header">
+                <span class="msg-author">Samuel • TAXis</span>
+                <span class="msg-time">Včera v 19:50</span>
+              </div>
+              <div style="font-size: 0.92rem;">Super, přesně proto to dáváme dohromady! Nezapomeň pak podávat přiznání k DPH vždy do 25. dne v měsíci, kdy reklamu nakoupíš.</div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function switchChannel(key, btn) {
+      document.querySelectorAll('.channel-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = discordChannels[key];
+      document.getElementById('dc-channel-title').textContent = data.title;
+      document.getElementById('dc-channel-topic').textContent = data.topic;
+      document.getElementById('dc-messages').innerHTML = data.html;
+    }
+
+    // 2. Živá mini-kalkulačka 2026
+    let currentRate = 60;
+    let isMainActivity = true;
+
+    function formatCzk(num) {
+      return Math.round(num).toLocaleString('cs-CZ') + ' Kč';
+    }
+
+    function setRate(rate, btn) {
+      currentRate = rate;
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalculator();
+    }
+
+    function setMainActivity(isMain, btn) {
+      isMainActivity = isMain;
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const income = Number(document.getElementById('incomeRange').value);
+      document.getElementById('incomeDisplay').textContent = formatCzk(income);
+      document.getElementById('rate-label').textContent = currentRate + ' %';
+
+      // Stropy výdajových paušálů (§ 7 odst. 7 ZDP)
+      const maxExpMap = { 80: 1600000, 60: 1200000, 40: 800000 };
+      const expenses = Math.min(income * (currentRate / 100), maxExpMap[currentRate]);
+      const taxBase = Math.max(0, income - expenses);
+
+      // Daň z příjmů (15 % do 1 762 812 Kč - sleva na poplatníka 30 840 Kč)
+      const rawTax = taxBase * 0.15;
+      const incomeTax = Math.max(0, rawTax - 30840);
+
+      // Sociální pojištění (29,2 % z 55 % základu daně; min. záloha hlavní 2026 = 5 720 Kč/měs = 68 640 Kč/rok)
+      const socBase = taxBase * 0.55;
+      const calcSoc = socBase * 0.292;
+      const socialIns = isMainActivity ? Math.max(68640, calcSoc) : calcSoc;
+
+      // Zdravotní pojištění (13,5 % z 50 % základu daně; min. záloha hlavní 2026 = 3 306 Kč/měs = 39 672 Kč/rok)
+      const healthBase = taxBase * 0.50;
+      const calcHealth = healthBase * 0.135;
+      const healthIns = isMainActivity ? Math.max(39672, calcHealth) : calcHealth;
+
+      const totalVydajovy = incomeTax + socialIns + healthIns;
+
+      // Paušální daň 2026 pásma
+      let band = 3;
+      let monthlyPausal = 27139;
+      if (
+        income <= 1000000 ||
+        (income <= 1500000 && (currentRate === 60 || currentRate === 80)) ||
+        (income <= 2000000 && currentRate === 80)
+      ) {
+        band = 1;
+        monthlyPausal = 9984;
+      } else if (
+        income <= 1500000 ||
+        (income <= 2000000 && (currentRate === 60 || currentRate === 80))
+      ) {
+        band = 2;
+        monthlyPausal = 16745;
+      }
+
+      const totalPausalni = monthlyPausal * 12;
+
+      document.getElementById('band-label').textContent = band + '. pásmo';
+      document.getElementById('band-monthly').textContent = formatCzk(monthlyPausal) + ' / měs. • bez přiznání a přehledů';
+      document.getElementById('res-pausalni-yr').textContent = formatCzk(totalPausalni);
+      document.getElementById('res-vydajovy-yr').textContent = formatCzk(totalVydajovy);
+
+      const boxPausalni = document.getElementById('box-pausalni');
+      const boxVydajovy = document.getElementById('box-vydajovy');
+      const verdict = document.getElementById('calc-verdict');
+      const diff = Math.abs(totalVydajovy - totalPausalni);
+
+      boxPausalni.classList.remove('winner');
+      boxVydajovy.classList.remove('winner');
+
+      if (!isMainActivity) {
+        boxVydajovy.classList.add('winner');
+        verdict.textContent = 'U vedlejší činnosti se neplatí minimální zálohy – výdajový paušál vychází výhodněji o ' + formatCzk(diff) + ' ročně.';
+      } else if (totalPausalni < totalVydajovy) {
+        boxPausalni.classList.add('winner');
+        verdict.textContent = 'Paušální daň (' + band + '. pásmo) vychází výhodněji o ' + formatCzk(diff) + ' ročně a ušetří ti papírování.';
+      } else {
+        boxVydajovy.classList.add('winner');
+        verdict.textContent = 'Výdajový paušál (' + currentRate + ' %) vychází finančně lépe o ' + formatCzk(diff) + ' ročně (zvlášť pokud uplatníš i další slevy).';
+      }
+    }
+
+    // 3. Interaktivní knihovna PDF taháků
+    const pdfData = [
+      {
+        title: '1. Daňová optimalizace pro OSVČ',
+        badge: 'Kompletní průvodce • 6 stran',
+        points: [
+          'Přehledné srovnání tří režimů: skutečné výdaje (daňová evidence), výdajový paušál (80/60/40/30 %) a paušální daň 2026.',
+          'Praktická pravidla pro uznatelné výdaje: elektronika do 80 000 Kč jednorázově, home office podle podlahové plochy bytu a paušál na auto (5 000 / 4 000 Kč měsíčně).',
+          'Důkazní břemeno před finančním úřadem: proč neprojdou obědy v restauraci jako „pracovní porada“ a jak správně dokládat pracovní cesty.'
+        ]
+      },
+      {
+        title: '2. Šedá zóna účtenek a hraniční výdaje',
+        badge: 'Jednostránkový tahák • PDF',
+        points: [
+          'Co musí obsahovat daňový doklad a kdy stačí zjednodušený doklad do 10 000 Kč včetně DPH.',
+          'Jak správně obhájit nákup telefonu, notebooku, softwaru nebo oblečení při případné kontrole ze strany FÚ.',
+          'Přehled položek, které zákon o daních z příjmů (§ 25 ZDP) výslovně zakazuje dát do nákladů.'
+        ]
+      },
+      {
+        title: '3. Zlomové body pro změnu režimu a DPH',
+        badge: 'Jednostránkový tahák • PDF',
+        points: [
+          'Dvě klíčové hranice obratu pro DPH v kalendářním roce: 2 000 000 Kč (plátcem od 1. 1. dalšího roku) a 2 536 500 Kč (plátcem ihned následující den).',
+          'Pozor na Identifikovanou osobu: kdy se jí staneš už při nákupu reklamy na Meta/Google Ads nebo zahraničního softwaru za pár stokorun.',
+          'Kdy se vyplatí přejít z výdajového paušálu na paušální daň nebo založit s.r.o.'
+        ]
+      },
+      {
+        title: '4. Slevy na dani (2026 vs. novinky od 2027)',
+        badge: 'Jednostránkový tahák • Aktualizováno',
+        points: [
+          'Přehled slev pro přiznání za rok 2026: sleva na poplatníka 30 840 Kč, manžel/ka pečující o dítě do 3 let (24 840 Kč) a zvýhodnění na děti (včetně dvojnásobku pro ZTP/P).',
+          'Novinky od 1. ledna 2027 (zákon č. 180/2026 Sb.): návrat slevy na studenta (4 020 Kč/rok) a školkovného (až 24 900 Kč na dítě).',
+          'Nová sleva na evidenci tržeb (EET 2.0) od roku 2027 až 5 000 Kč a pravidla pro její uplatnění.'
+        ]
+      },
+      {
+        title: '5. Odpočty od základu daně (§ 15 ZDP)',
+        badge: 'Jednostránkový tahák • Aktualizováno',
+        points: [
+          'Společný roční limit 48 000 Kč na produkty spoření na stáří (DIP, doplňkové penzijní spoření nad 1 700 Kč/měs., životní pojištění).',
+          'Úroky z hypotéky (limit 150 000 Kč, resp. 300 000 Kč při obstarání bydlení do 31. 12. 2020) včetně novinky od roku 2026 pro členy bytových družstev.',
+          'Dary na veřejně prospěšné účely (zvýšený limit 30 % základu daně platný do konce roku 2026, od roku 2027 návrat na 15 %) + odběr krve (3 000 Kč) a kostní dřeně (20 000 Kč).'
+        ]
+      }
+    ];
+
+    function selectPdf(index, btn) {
+      document.querySelectorAll('.pdf-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const item = pdfData[index];
+      const pointsHtml = item.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('pdf-sheet').innerHTML = `
+        <div class="pdf-sheet-head">
+          <h3>${item.title}</h3>
+          <span class="pdf-sheet-badge">${item.badge}</span>
+        </div>
+        <div class="pdf-sheet-body">
+          <ul>${pointsHtml}</ul>
+        </div>
+      `;
+    }
+
+    // 4. Modální okna a scroll animace
     function openModal(id) {
       document.getElementById(id).classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -777,12 +1693,26 @@
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.active').forEach(function (modal) {
-          modal.classList.remove('active');
-        });
+        document.querySelectorAll('.modal-backdrop.active').forEach(modal => modal.classList.remove('active'));
         document.body.style.overflow = '';
       }
     });
+
+    // Inicializace výchozího obsahu
+    switchChannel('hlidac', document.querySelector('.channel-btn'));
+    updateCalculator();
+    selectPdf(0, document.querySelector('.pdf-tab'));
+
+    // Plynulé zobrazení sekcí při scrollování
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
